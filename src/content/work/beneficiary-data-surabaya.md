@@ -15,8 +15,13 @@ order: 2
 place: Surabaya, East Java
 lat: -7.26
 lon: 112.75
+cover: ../../assets/surabaya-excel.jpg
+coverAlt: A person in a dark denim shirt leaning towards a laptop with a blurred spreadsheet in an office
+video: surabaya-culture
 photos:
-  - { alt: 'Internship at the Surabaya City Government', caption: '[ISI: photo from the internship]' }
+  - { src: ../../assets/surabaya-charts.jpg, alt: 'Two people seen from behind, looking at charts in a spreadsheet on a laptop', caption: 'Going over charts in Excel.' }
+  - { src: ../../assets/surabaya-documents.jpg, alt: 'A group sitting on a tiled floor around printed documents', caption: 'Going through documents during an outreach session. The papers are blurred on purpose.' }
+  - { src: ../../assets/surabaya-video-scene.jpg, alt: 'Actors dressed as independence fighters and uniformed soldiers grapple in front of a white building', caption: 'A scene from the culture competition video.' }
   - { alt: 'Example of a validation table', caption: '[ISI: screenshot of a validation table made with dummy data]' }
 ---
 
@@ -80,6 +85,12 @@ The Economic Division used the cleaned data when distributing support and coachi
 | Records | 50,000+ rows with duplicates, mismatches and gaps | Cleaned, processed and validated |
 | Program data | 22 rounds to organize | Managed as one body of data |
 | Direction | Program running | SWOT analysis with recommendations |
+
+## The internship also covered outreach and video
+
+Data was the main part of my work, but not all of it. The internship also included outreach sessions.
+
+I was also camera operator and motion editor on a video for a culture competition. It tells the history of Jalan Rajawali, a street in Surabaya's old town.
 
 ## I could do this faster today
 

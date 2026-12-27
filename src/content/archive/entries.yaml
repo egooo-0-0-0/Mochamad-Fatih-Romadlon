@@ -1,10 +1,10 @@
 # One entry per block. Leave out "year" when it is unknown; the entry then shows no year.
 - id: panco-2024
   title: Panasea, 1st place at PANCO 2024
-  photo:
-    src: ../../assets/panco-team.jpg
-    alt: Five young people in light jackets standing on a paved path in a green park
-    caption: Members of Team Panasea, PANCO 2024.
+  photos:
+    - src: ../../assets/panco-team.jpg
+      alt: Five young people in light jackets standing on a paved path in a green park
+      caption: Members of Team Panasea, PANCO 2024.
   year: 2024
   type: Award
   featured: true
@@ -31,6 +31,16 @@
     - Part-time, November 2023 to January 2024.
 - id: desa-emas-documentation
   title: Desa Emas program documentation
+  photos:
+    - src: ../../assets/desa-emas-filming.jpg
+      alt: A camera on a tripod films an official writing at a large wooden desk
+      caption: Filming in an official's office. The name plate is blurred.
+    - src: ../../assets/desa-emas-crew.jpg
+      alt: Three people smiling behind a camera on a red tripod outside a house
+      caption: On location with the camera.
+    - src: ../../assets/desa-emas-sunset.jpg
+      alt: Two people in silhouette walking across a field at sunset
+      caption: Sunset at one of the locations.
   year: 2024
   type: Work
   tags: [Video, Health, Community]

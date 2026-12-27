@@ -45,11 +45,15 @@ const years = count(entries.flatMap((e) => (e.data.year ? [String(e.data.year)] 
             <div>
               <h2>{data.title}</h2>
               <p>{data.outcome}</p>
-              {data.photo && (
-                <figure>
-                  <Image src={data.photo.src} alt={data.photo.alt} widths={[400, data.photo.src.width]} sizes="(max-width: 32rem) 100vw, 28rem" />
-                  <figcaption class="meta">{data.photo.caption}</figcaption>
-                </figure>
+              {data.photos.length > 0 && (
+                <div class="shots">
+                  {data.photos.map((photo) => (
+                    <figure>
+                      <Image src={photo.src} alt={photo.alt} widths={[400, Math.min(900, photo.src.width)]} sizes="(max-width: 32rem) 100vw, 28rem" />
+                      <figcaption class="meta">{photo.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               )}
               {data.details.length > 0 && (
                 <details>
@@ -143,9 +147,15 @@ const years = count(entries.flatMap((e) => (e.data.year ? [String(e.data.year)] 
   .kind {
     text-align: right;
   }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin: 1rem 0 0.5rem;
+  }
   .entries figure {
     max-width: 28rem;
-    margin: 1rem 0 0.5rem;
+    margin: 0;
   }
   .entries img {
     display: block;

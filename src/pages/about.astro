@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/fatih.jpg';
 import { site } from '../site';
 
 const timeline = [
@@ -42,7 +44,14 @@ const tools = [
           )
         }
       </div>
-      <p class="portrait"><mark>[ISI: profile photo]</mark></p>
+      <Image
+        class="portrait"
+        src={portrait}
+        alt="Fatih in a navy Transmigrasi Patriot jacket, with green hills and a river valley behind"
+        widths={[272, 408, 544, 693]}
+        sizes="(max-width: 52rem) 13rem, 17rem"
+        loading="eager"
+      />
     </header>
 
     <section>
@@ -91,11 +100,9 @@ const tools = [
     align-items: start;
   }
   .portrait {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 5;
-    margin: 0;
-    border: 1px dashed var(--text-muted);
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 1rem;
   }
   section {

@@ -4,7 +4,7 @@ shortTitle: Rice dryer, South Manokwari
 hook: An earlier aid program left a 10-ton dryer abandoned. The next machine had to end up with someone who would run it.
 client: Ministry of Transmigration × ITS (Ekspedisi Patriot 2026)
 role: Research Analyst, Field Coordinator and Government Liaison
-team: 5 people, working with a solar team, village governments and BUMDes Margorukun
+team: 5 members and a team leader, working with a solar team, village governments and BUMDes Margorukun
 timeline: August to November 2026
 outcome: Dryer built, tested and handed over to the village-owned enterprise, reaching 100% of the target output.
 metrics:
@@ -37,7 +37,7 @@ Coordination was my main job, every day. As the team's government liaison (Koord
 
 Together we arranged outreach sessions, settled where the dryer would go, and followed up on whatever needed more than one office to agree. I brought the results back to my team.
 
-I also met often with other teams, so our program stayed in line with the direction set by ITS. Inside our five-person team, I gave input on the methods and took part in the decisions on how to build the dryer. We had four months, from the first survey to the handover.
+I also met often with other teams, so our program stayed in line with the direction set by ITS. Inside our own team of five members and a team leader, I gave input on the methods and took part in the decisions on how to build the dryer. We had four months, from the first survey to the handover.
 
 ## Three decisions shaped the project
 

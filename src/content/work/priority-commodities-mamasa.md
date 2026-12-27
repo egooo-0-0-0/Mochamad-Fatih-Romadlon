@@ -4,7 +4,7 @@ shortTitle: Priority commodities, Mamasa
 hook: Coffee, cocoa, patchouli or food crops? An area across 7 subdistricts needed to know where to focus, and an outside team should not pick alone.
 client: Ministry of Transmigration × ITS (Ekspedisi Patriot 2025)
 role: Research Analyst and Field Coordinator
-team: 4 people from geomatics, statistics, information systems and development studies
+team: 4 members from geomatics, statistics, information systems and development studies, plus a team leader
 timeline: August to December 2025
 outcome: The community voted coffee its first priority, followed by cocoa, patchouli, corn and rice.
 metrics:
@@ -34,7 +34,7 @@ The study had to answer two questions. Which commodities have real potential her
 
 ## I covered the social and economic side
 
-I was the development studies member of a four-person team. My colleagues came from geomatics engineering, statistics and information systems.
+We were four members and a team leader, and I was the development studies member. The other members came from geomatics engineering, statistics and information systems.
 
 I analyzed socio-economic conditions across 7 subdistricts and interviewed more than 20 stakeholders: transmigrant farmers, cooperative managers, coffee and cocoa businesses, and local government staff. I also reconciled the project's financial accountability documents, and directed, filmed and edited the expedition video on this page.
 

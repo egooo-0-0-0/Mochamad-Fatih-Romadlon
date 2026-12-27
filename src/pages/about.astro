@@ -37,11 +37,7 @@ const tools = [
         </p>
         <p>I’m available to start immediately, anywhere in Indonesia, remotely or overseas.</p>
         {
-          site.cv ? (
-            <a class="button primary" href={site.cv} download>Download CV</a>
-          ) : (
-            <p><mark>[ISI: one-page CV as PDF, without address, birth date or phone number]</mark></p>
-          )
+          site.cv && <a class="button primary" href={site.cv} download>Download CV</a>
         }
       </div>
       <Image
@@ -86,7 +82,6 @@ const tools = [
         On my last project I was the link between a five-person team and the offices, village enterprises and farmer
         groups around it. I went to the meetings, brought back what was decided, and wrote the reports.
       </p>
-      <p><mark>[ISI: one or two sentences on how you like to work, in your own words]</mark></p>
       <a class="button" href="/#contact">Contact me</a>
     </section>
   </div>

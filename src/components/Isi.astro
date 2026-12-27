@@ -1,8 +1,0 @@
----
-/** Prints text and highlights any [ISI: ...] marker that still needs real data. */
-interface Props {
-  text: string;
-}
-const parts = Astro.props.text.split(/(\[ISI[^\]]*\])/).filter(Boolean);
----
-{parts.map((part) => (part.startsWith('[ISI') ? <mark>{part}</mark> : <Fragment>{part}</Fragment>))}

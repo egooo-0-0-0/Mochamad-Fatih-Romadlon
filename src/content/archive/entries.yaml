@@ -1,4 +1,4 @@
-# One entry per block. Leave out "year" when it is unknown; the card then shows an [ISI: year] marker.
+# One entry per block. Leave out "year" when it is unknown; the entry then shows no year.
 - id: panco-2024
   title: Panasea, 1st place at PANCO 2024
   year: 2024

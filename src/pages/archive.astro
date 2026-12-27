@@ -40,7 +40,7 @@ const years = count(entries.flatMap((e) => (e.data.year ? [String(e.data.year)] 
       {
         entries.map(({ id, data }) => (
           <li id={id} data-type={data.type} data-year={data.year} data-tags={data.tags.join('|')}>
-            <p class="meta when">{data.year ?? <mark>[ISI: year]</mark>}</p>
+            <p class="meta when">{data.year}</p>
             <div>
               <h2>{data.title}</h2>
               <p>{data.outcome}</p>

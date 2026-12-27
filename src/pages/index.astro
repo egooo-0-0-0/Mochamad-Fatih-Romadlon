@@ -5,10 +5,11 @@ import FieldMap from '../components/FieldMap.astro';
 import Cover from '../components/Cover.astro';
 import Marquee from '../components/Marquee.astro';
 import Video from '../components/Video.astro';
+import { videoReady } from '../lib/ready';
 import { alsoSkills, coreSkills, site, supportingSkills, testimonials } from '../site';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const video = (await getCollection('videos')).find((v) => v.data.featured);
+const video = (await getCollection('videos', videoReady)).find((v) => v.data.featured);
 const badge = {
   public: null,
   'spec-work': 'Self-initiated project',

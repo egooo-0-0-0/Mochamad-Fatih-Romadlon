@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import Video from '../../components/Video.astro';
-import Isi from '../../components/Isi.astro';
+import { photoReady, videoReady } from '../../lib/ready';
 import { site } from '../../site';
 
 export async function getStaticPaths() {
@@ -21,7 +21,9 @@ interface Props {
 const { project, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
-const video = d.video && (await getEntry(d.video));
+const linked = d.video && (await getEntry(d.video));
+const video = linked && videoReady(linked) && linked;
+const photos = d.photos.filter(photoReady);
 const redacted = '[Redacted: protected by NDA]';
 const gated = d.ndaMode === 'password-gated';
 const processOnly = d.ndaMode === 'process-only';
@@ -63,7 +65,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
               {facts.map(([label, value]) => (
                 <div>
                   <dt>{label}</dt>
-                  <dd><Isi text={value!} /></dd>
+                  <dd>{value}</dd>
                 </div>
               ))}
             </dl>
@@ -83,20 +85,16 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
               <Video video={video} heading="h3" />
             </section>
           )}
-          {!processOnly && d.photos.length > 0 && (
+          {!processOnly && photos.length > 0 && (
             <section class="photos" aria-labelledby="photos">
               <h2 id="photos">Photos</h2>
               <ul>
-                {d.photos.map((photo) => (
+                {photos.map((photo) => (
                   <li>
-                    {photo.src ? (
-                      <figure>
-                        <Image src={photo.src} alt={photo.alt} widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 50vw" />
-                        <figcaption>{photo.caption}</figcaption>
-                      </figure>
-                    ) : (
-                      <p class="empty"><Isi text={photo.caption} /></p>
-                    )}
+                    <figure>
+                      <Image src={photo.src!} alt={photo.alt} widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 50vw" />
+                      <figcaption>{photo.caption}</figcaption>
+                    </figure>
                   </li>
                 ))}
               </ul>
@@ -242,15 +240,6 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
   .photos img {
     width: 100%;
     height: auto;
-    border-radius: 0.6rem;
-  }
-  .empty {
-    display: grid;
-    place-items: center;
-    min-height: 11rem;
-    margin: 0;
-    padding: 1.25rem;
-    border: 1px dashed var(--text-muted);
     border-radius: 0.6rem;
   }
   .next {

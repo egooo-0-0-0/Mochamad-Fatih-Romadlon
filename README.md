@@ -11,6 +11,8 @@ npm run dev
 
 `npm run build` ngecek TypeScript lalu bikin versi jadi di `dist/`. `npm run placeholders` nampilin semua `[ISI: ...]` yang belum diganti.
 
+Foto dan video yang masih punya tanda `[ISI: ...]`, atau belum punya file/link, nggak tampil di web. Begitu datanya lengkap, muncul sendiri.
+
 ## Ngisi konten
 
 | Yang diubah | Lokasi |

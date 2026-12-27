@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "placeholders": "grep -rnoE '\\[ISI[^]]*\\]' src --include=*.md --include=*.yaml --include=*.ts --include=*.astro"
+    "placeholders": "grep -rnoE '\\[ISI[^]]*\\]' src/content"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

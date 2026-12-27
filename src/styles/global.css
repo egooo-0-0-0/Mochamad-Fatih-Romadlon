@@ -17,8 +17,6 @@
   --map-sea: #101716;
   --map-land: #0a3b2e;
   --map-other: #1a2220;
-  --mark-bg: #3d3212;
-  --mark-text: #ffdf8a;
   color-scheme: dark;
 }
 [data-theme='light'] {
@@ -36,8 +34,6 @@
   --map-sea: #e9eff1;
   --map-land: #b5d8ce;
   --map-other: #dbe2e6;
-  --mark-bg: #ffefc2;
-  --mark-text: #5c4300;
   color-scheme: light;
 }
 
@@ -88,12 +84,6 @@ dd {
 a {
   color: var(--accent-text);
   text-underline-offset: 0.2em;
-}
-mark {
-  padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
-  background: var(--mark-bg);
-  color: var(--mark-text);
 }
 :focus-visible {
   outline: 3px solid var(--accent-text);

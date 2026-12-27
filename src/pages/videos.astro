@@ -2,16 +2,17 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
+import { videoReady } from '../lib/ready';
 // Playable videos come first, starting with the featured one.
 const rank = (v: CollectionEntry<'videos'>) => (v.data.featured ? 2 : 0) + (v.data.youtubeId ? 1 : v.data.link ? 0.5 : 0);
-const videos = (await getCollection('videos')).sort((a, b) => rank(b) - rank(a));
+const videos = (await getCollection('videos', videoReady)).sort((a, b) => rank(b) - rank(a));
 ---
 
-<Base title="Videos" description="Program documentation, drone footage and student broadcasts filmed or produced by Fatih Romadlon.">
+<Base title="Videos" description="Field documentation from Mamasa and a video on Surabaya’s history, filmed and edited by Fatih Romadlon.">
   <div class="wrap">
     <header class="page-head">
-      <h1>Videos from the field and campus</h1>
-      <p class="lead">Program documentation and drone footage. Each video lists what I did on it.</p>
+      <h1>Videos from the field and the city</h1>
+      <p class="lead">Documentation from an expedition in Mamasa and a video on Surabaya’s old town. Each one lists what I did on it.</p>
     </header>
     <div class="grid">{videos.map((video) => <Video video={video} />)}</div>
   </div>

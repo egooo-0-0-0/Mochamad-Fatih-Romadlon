@@ -15,8 +15,9 @@ order: 1
 place: South Manokwari, West Papua
 lat: -1.35
 lon: 134.2
+cover: ../../assets/rice-dryer.jpg
+coverAlt: Red bed dryer with a grain stirrer on top, connected by a blower to a wood-fired furnace, inside the warehouse in Margorukun
 photos:
-  - { alt: 'Finished rice dryer', caption: '[ISI: photo of the finished dryer in its warehouse]' }
   - { alt: 'Building the warehouse', caption: '[ISI: photo of the build, foundation or roof frame]' }
   - { alt: 'Survey interview', caption: '[ISI: photo of Fatih interviewing farmers]' }
   - { alt: 'Demonstration to the Minister', caption: '[ISI: photo of the demonstration on 30 October 2026]' }

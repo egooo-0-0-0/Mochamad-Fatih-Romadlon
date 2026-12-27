@@ -75,7 +75,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
               </ul>
             )}
           </section>
-          <div class="cover-frame"><Cover project={project} eager /></div>
+          <div class:list={['cover-frame', { photo: d.cover && !processOnly }]}><Cover project={project} eager /></div>
           <div class="prose"><Content /></div>
           {!processOnly && video && (
             <section class="film" aria-labelledby="film">
@@ -167,6 +167,10 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 1rem;
+  }
+  .cover-frame.photo {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .prose {
     max-width: 52ch;

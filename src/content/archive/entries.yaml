@@ -1,0 +1,123 @@
+# One entry per block. Leave out "year" when it is unknown; the card then shows an [ISI: year] marker.
+- id: panco-2024
+  title: Panasea, 1st place at PANCO 2024
+  year: 2024
+  type: Award
+  featured: true
+  tags: [Web design, Climate, Competition]
+  outcome: Won a national public administration competition with a platform concept for funding and staffing beach clean-ups.
+  details:
+    - Team web designer. I defined the features, user flow and UI design.
+    - Held by the Department of Public Administration, Universitas Negeri Yogyakarta, with Team Panasea ITS.
+- id: thesis
+  title: "Thesis: the role of government in developing Kampung Bibit"
+  year: 2025
+  type: Writing
+  tags: [Research, Agriculture, Policy]
+  outcome: Examined how government programs improve the livelihoods of farmers and seedling growers in Badang Village, Jombang.
+- id: tax-survey
+  title: Property tax survey, Sidoarjo
+  year: 2023
+  type: Work
+  tags: [Survey, Government, Data]
+  outcome: Surveyed 20+ property tax payers with long-standing arrears for a 2024 assessment simulation study.
+  details:
+    - Verified tax object locations, took photo documentation and interviewed taxpayers.
+    - Compiled and validated taxpayer data in 3 subdistricts for the regional tax agency.
+    - Part-time, November 2023 to January 2024.
+- id: desa-emas-documentation
+  title: Desa Emas program documentation
+  year: 2024
+  type: Work
+  tags: [Video, Health, Community]
+  outcome: Documented 5+ stunting-reduction initiatives in Situbondo, Bondowoso and Tuban as camera operator.
+  details:
+    - Helped plan and produce the post-program video.
+    - A collaboration between Universitas Airlangga and 19 universities in East Java.
+- id: tanidata
+  title: TaniData, a commodity price reader
+  type: Experiment
+  tags: [Web, Agriculture, AI]
+  outcome: A prototype that is not finished. It aims to read commodity prices from WhatsApp photos and export them to Excel.
+  details:
+    - Uses the Google Gemini API through a Netlify Functions proxy.
+- id: gymbro
+  title: GymBro and other small web apps
+  type: Shipped
+  tags: [Web]
+  outcome: Built and deployed several progressive web apps, including a weekly workout schedule and interactive learning modules.
+- id: subtitles
+  title: Subtitle translation practice
+  type: Experiment
+  tags: [Translation]
+  outcome: Translated English subtitles into Indonesian for videos on Islamic history and taxation, as practice.
+- id: himadev-media
+  title: Media team, HIMADEV ITS
+  year: 2023
+  type: Organization
+  tags: [Video, Broadcasting]
+  outcome: Ran the student association's YouTube channel and content calendar, and published 5 videos.
+  details:
+    - Produced video reports, podcasts and live streams of department, institute and international events.
+    - Expert staff, April 2023 to March 2024.
+- id: himadev-advocacy
+  title: Student advocacy, HIMADEV ITS
+  year: 2022
+  type: Organization
+  tags: [Community]
+  outcome: Advised students on academic and non-academic issues and passed their concerns to the right people.
+- id: empower-its
+  title: Fundraising for Empower ITS 2022
+  year: 2022
+  type: Organization
+  tags: [Web, Marketing]
+  outcome: Sold 50+ items of merchandise and reached 200% of the fundraising target.
+  details:
+    - Built a one-page website for the catalog and order form.
+    - Handled production with vendors, sales and social media marketing.
+- id: submits
+  title: School outreach for SUBMITS 2022
+  year: 2021
+  type: Organization
+  tags: [Coordination, Education]
+  outcome: Prepared proposals for 15 senior high schools in Jombang and served as their contact person.
+- id: sasih
+  title: SASIH community service, Pacitan
+  year: 2023
+  type: Volunteer
+  tags: [Community, Water, Video]
+  outcome: Helped build clean water infrastructure in a drought-affected village and documented the whole program.
+  details:
+    - Taught clean and healthy living to 30+ students at MTsN 06 Mantren.
+    - Produced a 2-minute post-program video.
+- id: kkn-mojokerto
+  title: Desa Emas community service, Mojokerto
+  year: 2022
+  type: Volunteer
+  tags: [Community, Water, Health]
+  outcome: Budgeted two clean water facilities and coordinated the mapping of 7 hamlets to choose priority sites.
+  details:
+    - Designed 2 stunting awareness posters and helped produce a campaign video.
+- id: devpross
+  title: DevPross exhibition
+  type: Course
+  tags: [Systems thinking]
+  outcome: Final project for Systems Thinking and Decision Making at ITS.
+- id: english
+  title: EnglishScore Core Skills, British Council
+  year: 2024
+  type: Course
+  tags: [Language]
+  outcome: CEFR B2, upper intermediate.
+- id: excel
+  title: Microsoft Excel, basic and intermediate
+  year: 2025
+  type: Course
+  tags: [Data]
+  outcome: Two MySkill specializations, including lookups, INDEX MATCH and Pivot Tables.
+- id: ai-intro
+  title: Artificial Intelligence Introduction
+  year: 2026
+  type: Course
+  tags: [AI]
+  outcome: Introductory course by MySkill.

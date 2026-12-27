@@ -1,0 +1,92 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<div class="marquee" data-marquee>
+  <div class="track">
+    <ul>{items.map((item) => <li>{item}</li>)}</ul>
+    <ul aria-hidden="true">{items.map((item) => <li>{item}</li>)}</ul>
+  </div>
+</div>
+<button class="pause" type="button" aria-pressed="false" data-marquee-toggle>Pause movement</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+  const strip = document.querySelector<HTMLElement>('[data-marquee]');
+  button?.addEventListener('click', () => {
+    const paused = strip?.classList.toggle('paused') ?? false;
+    button.textContent = paused ? 'Resume movement' : 'Pause movement';
+  });
+</script>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    margin-block: 1.5rem 0.5rem;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 55s linear infinite;
+  }
+  ul {
+    display: flex;
+    flex: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    flex: none;
+    max-width: none;
+    padding-right: 3.5rem;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+  .marquee:hover .track,
+  .marquee.paused .track {
+    animation-play-state: paused;
+  }
+  .pause {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  .pause:hover {
+    color: var(--text-primary);
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      width: auto;
+      animation: none;
+    }
+    .marquee {
+      mask-image: none;
+    }
+    ul {
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    ul[aria-hidden],
+    .pause {
+      display: none;
+    }
+  }
+</style>

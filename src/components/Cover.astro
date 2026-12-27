@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { landPaths } from '../lib/map';
+
+/** The project photo, or a map of where the work happened until there is one. */
+interface Props {
+  project: CollectionEntry<'work'>;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const { cover, coverAlt, lat, lon, place, ndaMode, title } = project.data;
+const showPhoto = cover && ndaMode !== 'process-only' && ndaMode !== 'password-gated';
+const w = 8;
+const h = 5;
+const box = { west: lon - w * 0.5, east: lon + w * 0.5, north: lat + h * 0.5, south: lat - h * 0.5 };
+const land = showPhoto ? null : landPaths(box, 100, '10m');
+---
+
+{
+  showPhoto ? (
+    <Image
+      class="cover"
+      src={cover}
+      alt={coverAlt ?? title}
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 60rem) 100vw, 60vw"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  ) : (
+    <svg class="cover" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Map showing ${place}`}>
+      <path class="neighbours" d={land!.neighbours} />
+      <path class="indonesia" d={land!.indonesia} />
+      <circle class="ring" cx="400" cy="250" r="46" />
+      <circle class="pin" cx="400" cy="250" r="9" />
+    </svg>
+  )
+}
+
+<style>
+  .cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--map-sea);
+  }
+  .indonesia {
+    fill: var(--map-land);
+    stroke: var(--accent-ui);
+    stroke-width: 1;
+  }
+  .neighbours {
+    fill: var(--map-other);
+  }
+  .ring {
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-width: 2;
+  }
+  .pin {
+    fill: var(--text-primary);
+  }
+</style>

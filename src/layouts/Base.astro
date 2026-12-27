@@ -1,0 +1,120 @@
+---
+import '@fontsource-variable/gantari';
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { nav, site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.shortName}` : `${site.shortName}, ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+// Korplex is personal-use only and is not in the repo. Without the file, headings use Gantari.
+const hasKorplex = existsSync(join(process.cwd(), 'public/fonts/korplex.woff2'));
+// The free Korplex has no digits or punctuation, so it only covers letters.
+const korplex = `@font-face{font-family:Korplex;src:url(/fonts/korplex.woff2) format("woff2");font-display:swap;unicode-range:U+41-5A,U+61-7A}`;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.shortName,
+  jobTitle: site.role,
+  description: site.description,
+  url: new URL('/', Astro.site).href,
+  email: `mailto:${site.email}`,
+  sameAs: [site.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institut Teknologi Sepuluh Nopember' },
+};
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Runs before the first paint so the theme never flashes.
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        document.documentElement.dataset.theme =
+          saved ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {hasKorplex && <link rel="preload" href="/fonts/korplex.woff2" as="font" type="font/woff2" crossorigin />}
+    {hasKorplex && <style is:inline set:html={korplex} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="glass strong" aria-label="Main">
+        <a class="brand" href="/">{site.shortName}</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              </li>
+            ))
+          }
+          {site.cv && <li><a href={site.cv} download>CV</a></li>}
+        </ul>
+        <button class="theme-button" type="button">Light mode</button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <p>Designed and directed by Fatih, built with Claude Code.</p>
+      <p>
+        <a href={`mailto:${site.email}`}>Email</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const theme = document.querySelector<HTMLButtonElement>('.theme-button')!;
+      const label = () => (theme.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode');
+      label();
+      theme.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {}
+        label();
+      });
+
+      const menu = document.querySelector<HTMLButtonElement>('.menu-button')!;
+      const setMenu = (open: boolean) => menu.setAttribute('aria-expanded', String(open));
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

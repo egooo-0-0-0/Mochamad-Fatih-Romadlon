@@ -1,0 +1,283 @@
+:root {
+  --font: 'Gantari Variable', system-ui, sans-serif;
+  --bg-canvas: #0c0f0e;
+  --bg-surface: #242e3e;
+  --accent-primary: #045e43;
+  --accent-ui: #008373;
+  --accent-text: #2bb5a3;
+  --on-accent: #f4f7f6;
+  --text-primary: #f4f7f6;
+  --text-body: #e0e0e0;
+  --text-muted: #a8b5c2;
+  --line: #3b495d;
+  --glass: rgb(36 46 62 / 0.46);
+  --glass-strong: rgb(36 46 62 / 0.76);
+  --glass-line: rgb(168 181 194 / 0.28);
+  --glow: rgb(0 131 115 / 0.38);
+  --map-sea: #101716;
+  --map-land: #0a3b2e;
+  --map-other: #1a2220;
+  --mark-bg: #3d3212;
+  --mark-text: #ffdf8a;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --accent-text: #045e43;
+  --text-primary: #0c0f0e;
+  --text-body: #242e3e;
+  --text-muted: #4d5a6a;
+  --line: #d8e0e8;
+  --glass: rgb(255 255 255 / 0.6);
+  --glass-strong: rgb(255 255 255 / 0.76);
+  --glass-line: rgb(36 46 62 / 0.16);
+  --glow: rgb(0 131 115 / 0.2);
+  --map-sea: #e9eff1;
+  --map-land: #b5d8ce;
+  --map-other: #dbe2e6;
+  --mark-bg: #ffefc2;
+  --mark-text: #5c4300;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-body);
+  font: 400 1.0625rem/1.6 var(--font);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+/* Korplex covers letters only; digits and punctuation fall through to Gantari. */
+h1 {
+  font: 500 clamp(2rem, 4.6vw, 3.5rem) / 1.12 Korplex, var(--font);
+  font-synthesis: none;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 650;
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+p,
+li,
+dd {
+  /* 52ch in Gantari is about 70 to 75 real characters. */
+  max-width: 52ch;
+}
+a {
+  color: var(--accent-text);
+  text-underline-offset: 0.2em;
+}
+mark {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--mark-bg);
+  color: var(--mark-text);
+}
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+.meta {
+  color: var(--text-muted);
+}
+.lead {
+  font-size: 1.1875rem;
+}
+.page-head {
+  padding-block: 4rem 2.5rem;
+}
+.page-head h1 {
+  max-width: 22ch;
+}
+.skip {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.8rem 1rem;
+  background: var(--bg-surface);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+.glass {
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+/* For glass that can sit on top of bright photos: text stays above 4.5:1 on any backdrop. */
+.glass.strong {
+  background: var(--glass-strong);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass.strong {
+    background: var(--bg-surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass.strong {
+    background: var(--bg-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.35rem;
+  border: 1.5px solid var(--accent-ui);
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--text-primary);
+  font: 600 1.0625rem/1.4 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  border-color: var(--accent-text);
+}
+.button.primary {
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  width: min(100% - 1.5rem, 74rem);
+  margin: 0.75rem auto 0;
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem 0.35rem 1.1rem;
+  border-radius: 0.9rem;
+}
+.site-header a,
+.site-header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--text-primary);
+  font: 500 1rem/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+.site-header a:hover,
+.site-header button:hover,
+.site-header [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+.site-header .brand {
+  margin-right: auto;
+  padding-left: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-header ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-button {
+  display: none !important;
+}
+.theme-button {
+  white-space: nowrap;
+}
+@media (max-width: 52rem) {
+  .site-header nav {
+    flex-wrap: wrap;
+  }
+  .menu-button {
+    display: inline-flex !important;
+    order: 2;
+  }
+  .theme-button {
+    order: 1;
+  }
+  .site-header ul {
+    display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+  }
+  .menu-button[aria-expanded='true'] ~ ul {
+    display: flex;
+  }
+  .site-header li a {
+    width: 100%;
+    padding-left: 0;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  margin-top: 5rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

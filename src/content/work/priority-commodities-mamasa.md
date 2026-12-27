@@ -1,0 +1,86 @@
+---
+title: Finding priority commodities in Mamasa and letting the community decide
+shortTitle: Priority commodities, Mamasa
+hook: Coffee, cocoa, patchouli or food crops? An area across 7 subdistricts needed to know where to focus, and an outside team should not pick alone.
+client: Ministry of Transmigration × ITS (Ekspedisi Patriot 2025)
+role: Research Analyst and Field Coordinator
+team: 4 people from geomatics, statistics, information systems and development studies
+timeline: August to December 2025
+outcome: The community voted coffee its first priority, followed by cocoa, patchouli, corn and rice.
+metrics:
+  - { value: '20+', label: 'stakeholders interviewed' }
+  - { value: '7', label: 'subdistricts analyzed' }
+  - { value: '3', label: 'value chains mapped' }
+order: 3
+place: Mamasa, West Sulawesi
+lat: -2.95
+lon: 119.3
+video: mamasa
+photos:
+  - { alt: 'Farmer interview in Mamasa', caption: '[ISI: photo of an interview with a farmer or cooperative]' }
+  - { alt: 'Community discussion and vote', caption: '[ISI: photo of the FGD or the vote]' }
+  - { alt: 'Coffee or cocoa farm', caption: '[ISI: photo of a coffee or cocoa farm]' }
+  - { alt: 'Map or chart from the study', caption: '[ISI: one map or chart from the final report]' }
+---
+
+## Four options, and no shared answer
+
+The Mambi Mehalaan transmigration area in Mamasa Regency grows coffee, cocoa, patchouli and food crops. Supporting all of them equally would spread effort thin.
+
+The study had to answer two questions. Which commodities have real potential here, and which ones do the people growing them want to back?
+
+## I covered the social and economic side
+
+I was the development studies member of a four-person team. My colleagues came from geomatics engineering, statistics and information systems.
+
+I analyzed socio-economic conditions across 7 subdistricts and interviewed more than 20 stakeholders: transmigrant farmers, cooperative managers, coffee and cocoa businesses, and local government staff. I also reconciled the project's financial accountability documents, and directed, filmed and edited the expedition video on this page.
+
+The hardest part of the fieldwork was getting around. The roads were very difficult, and that was also the main reason the area struggled to develop. Farm products could not move smoothly from the villages to buyers.
+
+## Evidence first, then a vote
+
+**Interviews before recommendations.** I ran structured interviews, transcribed them and coded them by theme using the Miles and Huberman model. Field observation at 4 sites covered infrastructure, social dynamics and public facilities.
+
+**A vote instead of a verdict.** I co-facilitated a focus group discussion where the community chose the priority commodities by vote. The trade-off is that a vote reflects who is in the room.
+
+<details>
+<summary>How I looked at the economics</summary>
+
+- Value chain maps for coffee, cocoa and patchouli
+- Regional economic analysis using Mamasa Regency GRDP data
+- A draft business plan for coffee, covering market analysis and product positioning
+
+</details>
+
+<details>
+<summary>What the team delivered</summary>
+
+- Study outputs with strategic recommendations
+- Data visualizations
+- Project documentation and media publications from the expedition
+
+</details>
+
+## From a list of crops to a chosen direction
+
+| Area | Before | After |
+|---|---|---|
+| Priorities | Four commodity groups, no agreed focus | A ranked list, chosen by community vote |
+| Market view | Separate views from farmers and businesses | Three mapped value chains |
+| Next step | No plan for coffee | A drafted coffee business plan |
+
+The vote put them in this order:
+
+1. Coffee
+2. Cocoa
+3. Patchouli
+4. Corn
+5. Rice
+
+Coffee is also the commodity I drafted the business plan for.
+
+## Work on coffee has continued
+
+In Ekspedisi Patriot 2026, a team from Universitas Brawijaya has been developing a coffee drying facility for the area. Coffee was the community's first choice in our vote.
+
+If I did this again, I would put more weight on infrastructure, roads above all. Better roads would let farmers move what they grow to market more easily, whichever commodity comes first.

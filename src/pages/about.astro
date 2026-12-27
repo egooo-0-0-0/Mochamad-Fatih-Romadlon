@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+const timeline = [
+  { when: 'August to November 2026', what: 'Research Analyst and Field Coordinator', where: 'Ekspedisi Patriot, Ministry of Transmigration and ITS, South Manokwari', href: '/work/rice-dryer-south-manokwari' },
+  { when: 'August to December 2025', what: 'Research Analyst and Field Coordinator', where: 'Ekspedisi Patriot, Ministry of Transmigration and ITS, Mamasa', href: '/work/priority-commodities-mamasa' },
+  { when: 'August 2025', what: 'Bachelor of Development Studies, GPA 3.52', where: 'Institut Teknologi Sepuluh Nopember (ITS), Surabaya', href: '/archive#thesis' },
+  { when: 'July to August 2024', what: 'Data Analyst Intern', where: 'Surabaya City Government', href: '/work/beneficiary-data-surabaya' },
+  { when: 'December 2023 to April 2024', what: 'Documentation and Camera Operator', where: 'Desa Emas Program, Universitas Airlangga', href: '/archive#desa-emas-documentation' },
+  { when: 'November 2023 to January 2024', what: 'Tax Surveyor, part-time', where: 'CV Bangun Berkah Jadi, for the Sidoarjo Regional Tax Service Agency', href: '/archive#tax-survey' },
+  { when: 'April 2023 to March 2024', what: 'Expert Staff, Media', where: 'HIMADEV ITS student association', href: '/archive#himadev-media' },
+];
+const tools = [
+  ['Research', 'Interviews, surveys, FGDs, participatory rural appraisal, logical framework approach, thematic analysis'],
+  ['Analysis', 'SWOT, multi-criteria decision analysis, value chain mapping, regional economic analysis'],
+  ['Data and documents', 'Excel, Word, PowerPoint, Google Workspace, Notion'],
+  ['Video', 'Camera, drone footage, editing'],
+  ['Languages', 'Indonesian (native), English (CEFR B2), Japanese (basic)'],
+];
+---
+
+<Base title="About" description="Career timeline, tools and working style of Fatih Romadlon, a Development Studies graduate from ITS.">
+  <div class="wrap">
+    <header class="page-head intro">
+      <div>
+        <h1>About Fatih</h1>
+        <p class="lead">
+          I’m a Development Studies graduate from ITS, based in Jombang, East Java. I work on rural programs,
+          usually between the people who fund them, the people who build them and the people who will live with them.
+        </p>
+        <p>
+          My two Ministry of Transmigration expeditions covered both ends of that work. In Mamasa I helped a community
+          choose its priority commodities. In South Manokwari I helped build a rice dryer and hand it over.
+        </p>
+        <p>I’m available to start immediately, anywhere in Indonesia, remotely or overseas.</p>
+        {
+          site.cv ? (
+            <a class="button primary" href={site.cv} download>Download CV</a>
+          ) : (
+            <p><mark>[ISI: one-page CV as PDF, without address, birth date or phone number]</mark></p>
+          )
+        }
+      </div>
+      <p class="portrait"><mark>[ISI: profile photo]</mark></p>
+    </header>
+
+    <section>
+      <h2>Career timeline</h2>
+      <ol>
+        {
+          timeline.map((t) => (
+            <li>
+              <p class="meta">{t.when}</p>
+              <div>
+                <h3><a href={t.href}>{t.what}</a></h3>
+                <p>{t.where}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <h2>Tools and methods</h2>
+      <dl>
+        {tools.map(([name, detail]) => (
+          <div><dt>{name}</dt><dd>{detail}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>How I work with a team</h2>
+      <p>
+        On my last project I was the link between a five-person team and the offices, village enterprises and farmer
+        groups around it. I went to the meetings, brought back what was decided, and wrote the reports.
+      </p>
+      <p><mark>[ISI: one or two sentences on how you like to work, in your own words]</mark></p>
+      <a class="button" href="/#contact">Contact me</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 3rem;
+    align-items: start;
+  }
+  .portrait {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    border: 1px dashed var(--text-muted);
+    border-radius: 1rem;
+  }
+  section {
+    padding-top: 3.5rem;
+  }
+  ol {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 0.25rem 2rem;
+    max-width: none;
+    padding-block: 0.6rem 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  li p {
+    margin: 0;
+  }
+  li > .meta {
+    padding-top: 0.65rem;
+  }
+  h3 a {
+    display: inline-block;
+    padding-block: 0.75rem 0.5rem;
+    color: var(--text-primary);
+    text-decoration-color: var(--accent-ui);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 0.15rem 2rem;
+    padding-block: 0.8rem;
+  }
+  dl {
+    margin: 1rem 0 0;
+  }
+  dt {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 52rem) {
+    .intro,
+    li,
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .portrait {
+      width: 13rem;
+      order: -1;
+    }
+  }
+</style>

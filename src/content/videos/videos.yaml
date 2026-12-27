@@ -1,0 +1,31 @@
+# Add the YouTube id and the video goes live. Example: youtubeId: dQw4w9WgXcQ
+- id: mamasa
+  title: Roads, coffee and hope in Mamasa
+  year: '2025'
+  roles: Director, camera operator, editor
+  context: Ekspedisi Patriot documentation from the transmigration area in Mamasa, West Sulawesi.
+  youtubeId: cV10FC7kC4s
+  featured: true
+- id: surabaya-culture
+  title: The history of Jalan Rajawali, Surabaya
+  year: '2024'
+  roles: Camera operator, motion editor
+  context: A culture competition entry about Surabaya's old town, published by the city's Economic and Natural Resources Division.
+  youtubeId: cZrdThXIoXo
+- id: reel-1
+  title: '[ISI: title of the first reel]'
+  year: '2024'
+  roles: Supporting crew, camera operator
+  context: '[ISI: what the video is about and who it was made for]'
+  link: { url: 'https://www.instagram.com/reel/C8cayv6PkA7/', site: Instagram }
+- id: reel-2
+  title: '[ISI: title of the second reel]'
+  year: '2024'
+  roles: Supporting crew, camera operator
+  context: '[ISI: what the video is about and who it was made for]'
+  link: { url: 'https://www.instagram.com/reel/C8cVo1qqifV/', site: Instagram }
+- id: drone-reel
+  title: Field footage from above
+  year: '[ISI: year]'
+  roles: Drone operator
+  context: '[ISI: which locations appear in the drone reel, 30 to 60 seconds]'

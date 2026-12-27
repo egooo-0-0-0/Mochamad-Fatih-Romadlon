@@ -1,0 +1,317 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FieldMap from '../components/FieldMap.astro';
+import Cover from '../components/Cover.astro';
+import Marquee from '../components/Marquee.astro';
+import Video from '../components/Video.astro';
+import { alsoSkills, coreSkills, site, supportingSkills, testimonials } from '../site';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const video = (await getCollection('videos')).find((v) => v.data.featured);
+const badge = {
+  public: null,
+  'spec-work': 'Self-initiated project',
+  sanitised: 'Details changed for confidentiality',
+  'process-only': 'Metrics protected by NDA',
+  'password-gated': 'Under NDA',
+} as const;
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-text">
+      <div>
+        <h1>Research analyst and field coordinator for rural development</h1>
+        <p class="lead">
+          I take programs from the first interview to the final handover, working between communities,
+          government offices and project teams in Indonesia.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#work">View selected work</a>
+          {site.cv ? <a class="button" href={site.cv} download>Download CV</a> : <a class="button glass" href="#contact">Contact me</a>}
+        </div>
+      </div>
+      <aside class="glass" aria-label="At a glance">
+        <p><strong>Open to roles</strong> in Indonesia, remote and overseas.</p>
+        <p>Two Ministry of Transmigration expeditions, in West Sulawesi and West Papua.</p>
+        <p>Development Studies, ITS.</p>
+      </aside>
+    </div>
+    <div class="map-frame"><FieldMap projects={work} /></div>
+  </section>
+
+  <section class="wrap block" id="work">
+    <h2>Selected work</h2>
+    <div class="projects">
+      {
+        work.map((project, i) => (
+          <article class:list={['project', { lead: i === 0 }]}>
+            <div class="thumb">
+              <Cover project={project} eager={i === 0} />
+              <span class="glass strong tag">{badge[project.data.ndaMode] ?? project.data.place}</span>
+            </div>
+            <div class="copy">
+              <h3>
+                <a href={`/work/${project.id}`}>
+                  {project.data.shortTitle}
+                </a>
+              </h3>
+              <p>{project.data.hook}</p>
+              {project.data.metrics[0] && !['process-only', 'password-gated'].includes(project.data.ndaMode) && (
+                <p class="meta">
+                  <strong>{project.data.metrics[0].value}</strong> {project.data.metrics[0].label}
+                </p>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    video && (
+      <section class="wrap block video-row">
+        <div>
+          <h2>I also film the work</h2>
+          <p>Camera, drone and editing for field programs and community projects.</p>
+          <a class="button" href="/videos">See all videos</a>
+        </div>
+        <Video video={video} heading="h3" />
+      </section>
+    )
+  }
+
+  <section class="wrap block">
+    <h2>What I bring to a program team</h2>
+    <p class="lead">
+      I studied Development Studies at ITS and learned the job in the field: asking questions, checking the
+      answers, and getting different groups to agree on a next step.
+    </p>
+    <dl>
+      {
+        coreSkills.map((skill) => (
+          <div>
+            <dt>{skill.name}</dt>
+            <dd>{skill.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p>Also part of how I work: {supportingSkills.join(', ').toLowerCase().replace('excel', 'Excel')}.</p>
+    <p><a class="text-link" href="/about">More about me</a></p>
+  </section>
+
+  <section class="also">
+    <div class="wrap">
+      <h2>Things I can also do</h2>
+      <p>Not my main expertise. I use these when a project needs them, and I’m still learning.</p>
+      <Marquee items={alsoSkills} />
+    </div>
+  </section>
+
+  <section class="wrap block contact" id="contact">
+    {
+      testimonials.map((t) => (
+        <figure>
+          <blockquote>{t.quote}</blockquote>
+          <figcaption>{t.name}, {t.role}, {t.company}</figcaption>
+        </figure>
+      ))
+    }
+    <h2>Looking for someone who can run the fieldwork and write the report?</h2>
+    <p class="email">{site.email}</p>
+    <div class="actions">
+      <a class="button primary" href={`mailto:${site.email}`}>Send an email</a>
+      <button class="button" type="button" data-copy={site.email}>Copy email address</button>
+      <a class="button" href={site.linkedin}>LinkedIn</a>
+      {site.cv && <a class="button" href={site.cv} download>Download CV</a>}
+    </div>
+    <p class="meta" role="status" data-copy-status></p>
+  </section>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  button?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      status!.textContent = 'Email address copied.';
+    } catch {
+      status!.textContent = 'Copying is blocked in this browser. Select the address above instead.';
+    }
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    /* Slides under the sticky bar so the glow shows through it. */
+    margin-top: -4.5rem;
+    padding-top: calc(4.5rem + clamp(2.5rem, 6vw, 5rem));
+    background:
+      radial-gradient(34rem 24rem at 82% 34%, var(--glow), transparent 70%),
+      radial-gradient(30rem 16rem at 12% -4%, var(--glow), transparent 70%);
+  }
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr);
+    gap: 2rem 4rem;
+    align-items: end;
+  }
+  .hero h1 {
+    max-width: 17ch;
+  }
+  .hero .lead {
+    max-width: 48ch;
+    margin: 1.25rem 0 1.75rem;
+  }
+  aside {
+    padding: 1.35rem 1.5rem;
+    border-radius: 1rem;
+  }
+  aside p {
+    margin: 0;
+  }
+  aside p + p {
+    margin-top: 0.75rem;
+  }
+  aside strong {
+    color: var(--text-primary);
+  }
+  .map-frame {
+    width: min(100%, 100rem);
+    margin: -7rem auto 0;
+  }
+  .block {
+    padding-top: clamp(4rem, 9vw, 7rem);
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 2rem;
+    margin-top: 2rem;
+  }
+  .project {
+    position: relative;
+  }
+  .project.lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    font-size: inherit;
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+  }
+  .tag {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 99rem;
+    color: var(--text-primary);
+  }
+  .copy h3 {
+    margin-top: 1.1rem;
+    font-size: 1.5rem;
+  }
+  .lead .copy h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  .copy h3 a {
+    color: var(--text-primary);
+    text-decoration-color: var(--accent-ui);
+    text-decoration-thickness: 2px;
+  }
+  .copy h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .project:hover .thumb {
+    border-color: var(--accent-text);
+  }
+  .copy p {
+    margin: 0.65rem 0 0;
+  }
+  .copy strong {
+    color: var(--text-primary);
+  }
+  .video-row {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 3rem;
+    margin: 2.25rem 0;
+  }
+  dt {
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 650;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .also {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    padding-block: 3rem 2rem;
+    border-block: 1px solid var(--line);
+  }
+  .also p {
+    margin-bottom: 0;
+  }
+  .contact h2 {
+    max-width: 24ch;
+  }
+  .email {
+    margin: 1rem 0 1.5rem;
+    font-size: 1.1875rem;
+    overflow-wrap: anywhere;
+  }
+  figure {
+    margin: 0 0 3rem;
+  }
+  blockquote {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+    color: var(--text-primary);
+  }
+  @media (max-width: 52rem) {
+    .hero-text,
+    .project.lead,
+    .projects,
+    .video-row,
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project.lead {
+      display: block;
+    }
+    .map-frame {
+      width: 135%;
+      margin: 1.5rem 0 3.5rem -26%;
+    }
+  }
+</style>

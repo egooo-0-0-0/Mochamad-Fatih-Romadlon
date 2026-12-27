@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entries = (await getCollection('archive')).sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    Number(a.data.type === 'Course') - Number(b.data.type === 'Course') ||
+    (b.data.year ?? 0) - (a.data.year ?? 0),
+);
+const count = (values: string[]) => [...new Set(values)].sort();
+const types = count(entries.map((e) => e.data.type));
+const tags = count(entries.flatMap((e) => e.data.tags));
+const years = count(entries.flatMap((e) => (e.data.year ? [String(e.data.year)] : []))).reverse();
+---
+
+<Base title="Archive" description="Fatih Romadlon's full work log: surveys, awards, experiments, volunteering, student organizations and courses.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Archive of other work and experiments</h1>
+      <p class="lead">Everything beyond the three main projects, including what is unfinished.</p>
+    </header>
+
+    <form class="filters" role="search" hidden>
+      <label>Search <input type="search" name="q" autocomplete="off" /></label>
+      <label>Type
+        <select name="type"><option value="">All types</option>{types.map((t) => <option>{t}</option>)}</select>
+      </label>
+      <label>Topic
+        <select name="tag"><option value="">All topics</option>{tags.map((t) => <option>{t}</option>)}</select>
+      </label>
+      <label>Year
+        <select name="year"><option value="">All years</option>{years.map((y) => <option>{y}</option>)}</select>
+      </label>
+      <button class="button" type="reset">Clear filters</button>
+    </form>
+    <p class="meta" role="status" data-count>{entries.length} entries</p>
+
+    <ul class="entries">
+      {
+        entries.map(({ id, data }) => (
+          <li id={id} data-type={data.type} data-year={data.year} data-tags={data.tags.join('|')}>
+            <p class="meta when">{data.year ?? <mark>[ISI: year]</mark>}</p>
+            <div>
+              <h2>{data.title}</h2>
+              <p>{data.outcome}</p>
+              {data.details.length > 0 && (
+                <details>
+                  <summary>Details</summary>
+                  <ul>{data.details.map((x) => <li>{x}</li>)}</ul>
+                </details>
+              )}
+              {data.link && <a class="link" href={data.link}>{data.linkLabel ?? `Open ${data.title}`}</a>}
+            </div>
+            <p class="meta kind">{data.type}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="none" hidden>No entries match these filters. Clear them to see the full archive.</p>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.entries > li')];
+  const status = document.querySelector<HTMLElement>('[data-count]')!;
+  const none = document.querySelector<HTMLElement>('.none')!;
+  form.hidden = false;
+
+  const apply = () => {
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? '');
+    const q = value('q').trim().toLowerCase();
+    let shown = 0;
+    for (const item of items) {
+      const match =
+        (!q || item.textContent!.toLowerCase().includes(q)) &&
+        (!value('type') || item.dataset.type === value('type')) &&
+        (!value('year') || item.dataset.year === value('year')) &&
+        (!value('tag') || item.dataset.tags!.split('|').includes(value('tag')));
+      item.hidden = !match;
+      if (match) shown++;
+    }
+    status.textContent = shown === 1 ? '1 entry' : `${shown} entries`;
+    none.hidden = shown > 0;
+  };
+  form.addEventListener('input', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+  form.addEventListener('submit', (event) => event.preventDefault());
+</script>
+
+<style>
+  .filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr) auto;
+    gap: 1rem;
+    align-items: end;
+  }
+  label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--text-muted);
+  }
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--text-muted);
+    border-radius: 0.6rem;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font: inherit;
+  }
+  .entries {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .entries > li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 8rem;
+    gap: 0.25rem 1.5rem;
+    max-width: none;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .entries > li[hidden] {
+    display: none;
+  }
+  .entries p {
+    margin: 0;
+  }
+  .kind {
+    text-align: right;
+  }
+  .entries h2 {
+    margin-bottom: 0.3rem;
+    font-size: 1.25rem;
+  }
+  summary {
+    width: fit-content;
+    padding-block: 0.55rem;
+    color: var(--accent-text);
+    cursor: pointer;
+  }
+  details ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  @media (max-width: 52rem) {
+    .filters:not([hidden]) {
+      grid-template-columns: 1fr 1fr;
+    }
+    .filters label:first-child {
+      grid-column: 1 / -1;
+    }
+    .filters .button {
+      justify-content: center;
+    }
+    .entries > li {
+      grid-template-columns: 1fr auto;
+    }
+    .entries > li > div {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

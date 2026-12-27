@@ -1,0 +1,140 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { landPaths } from '../lib/map';
+
+interface Props {
+  projects: CollectionEntry<'work'>[];
+}
+const { projects } = Astro.props;
+const box = { west: 94, east: 142, north: 6.5, south: -11.5 };
+const scale = 25;
+const width = (box.east - box.west) * scale;
+const height = (box.north - box.south) * scale;
+const land = landPaths(box, scale, '50m');
+const at = (lat: number, lon: number) => ({ x: (lon - box.west) * scale, y: (box.north - lat) * scale });
+const home = at(-7.55, 112.23);
+// Other places from the archive: Sidoarjo, Pacitan, Mojokerto, Tuban, Bondowoso, Situbondo.
+const others = [
+  [-7.45, 112.72],
+  [-8.2, 111.1],
+  [-7.47, 112.43],
+  [-6.9, 112.05],
+  [-7.91, 113.82],
+  [-7.71, 114.0],
+].map(([lat, lon]) => at(lat!, lon!));
+const stops = projects.map((project) => ({ project, ...at(project.data.lat, project.data.lon) }));
+---
+
+<div class="field-map">
+  <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    <path class="neighbours" d={land.neighbours}></path>
+    <path class="indonesia" d={land.indonesia}></path>
+    {
+      stops
+        .filter((s) => Math.abs(s.x - home.x) > 60)
+        .map((s) => (
+          <path
+            class="route"
+            pathLength="1"
+            d={`M${home.x} ${home.y}Q${(home.x + s.x) / 2} ${Math.min(home.y, s.y) - 70} ${s.x} ${s.y}`}
+          />
+        ))
+    }
+    {others.map((p) => <circle class="other" cx={p.x} cy={p.y} r="3" />)}
+    {stops.map((s) => <circle class="stop" cx={s.x} cy={s.y} r="7" />)}
+  </svg>
+  <ul>
+    {
+      stops.map(({ project, x, y }) => (
+        <li style={`left:${((x / width) * 100).toFixed(2)}%;top:${((y / height) * 100).toFixed(2)}%`}>
+          <a class="glass" href={`/work/${project.id}`}>
+            {project.data.shortTitle.split(', ').at(-1)}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .field-map {
+    position: relative;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(transparent, #000 38%);
+  }
+  .indonesia {
+    fill: var(--map-land);
+    stroke: var(--accent-ui);
+    stroke-width: 0.8;
+  }
+  .neighbours {
+    fill: var(--map-other);
+  }
+  .route {
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    animation: draw 1.6s 0.3s ease-out both;
+  }
+  .other {
+    fill: var(--accent-text);
+    opacity: 0.75;
+  }
+  .stop {
+    fill: var(--text-primary);
+    stroke: var(--accent-ui);
+    stroke-width: 4;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    position: absolute;
+    transform: translate(-50%, 0.9rem);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 99rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a:hover {
+    border-color: var(--accent-text);
+  }
+  @media (max-width: 40rem) {
+    a {
+      padding: 0 0.75rem;
+    }
+    li:nth-child(1) {
+      transform: translate(-72%, 0.6rem);
+    }
+    li:nth-child(3) {
+      transform: translate(-50%, -3.2rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route {
+      animation: none;
+    }
+  }
+</style>

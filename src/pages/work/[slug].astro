@@ -1,0 +1,287 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Video from '../../components/Video.astro';
+import Isi from '../../components/Isi.astro';
+import { site } from '../../site';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: work[(i + 1) % work.length]! },
+  }));
+}
+interface Props {
+  project: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const video = d.video && (await getEntry(d.video));
+const redacted = '[Redacted: protected by NDA]';
+const gated = d.ndaMode === 'password-gated';
+const processOnly = d.ndaMode === 'process-only';
+const facts = [
+  ['For', processOnly || gated ? redacted : d.client],
+  ['My role', d.role],
+  ['Team', d.team],
+  ['Timeline', d.timeline],
+  ['Key outcome', processOnly || gated ? redacted : d.outcome],
+];
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview access: ${d.shortTitle}`)}`;
+---
+
+<Base title={d.shortTitle} description={processOnly || gated ? d.hook : d.outcome}>
+  <article class="wrap">
+    <header class="page-head">
+      {d.ndaMode === 'spec-work' && <p class="notice">Self-initiated project. There was no client.</p>}
+      {
+        d.ndaMode === 'sanitised' && (
+          <p class="notice">Names, visuals and figures on this page were changed to protect confidential information.</p>
+        )
+      }
+      <h1>{d.title}</h1>
+    </header>
+
+    {
+      gated ? (
+        <section class="summary">
+          <h2>This project is under NDA</h2>
+          <p>{d.hook}</p>
+          <p>I can walk through my role and process in an interview.</p>
+          <a class="button primary" href={mail}>Request access for interview</a>
+        </section>
+      ) : (
+        <>
+          <section class="summary" aria-labelledby="summary">
+            <h2 id="summary">Summary</h2>
+            <dl>
+              {facts.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd><Isi text={value!} /></dd>
+                </div>
+              ))}
+            </dl>
+            {!processOnly && d.metrics.length > 0 && (
+              <ul class="metrics">
+                {d.metrics.map((m) => (
+                  <li><strong>{m.value}</strong> {m.label}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <div class="cover-frame"><Cover project={project} eager /></div>
+          <div class="prose"><Content /></div>
+          {!processOnly && video && (
+            <section class="film" aria-labelledby="film">
+              <h2 id="film">Video</h2>
+              <Video video={video} heading="h3" />
+            </section>
+          )}
+          {!processOnly && d.photos.length > 0 && (
+            <section class="photos" aria-labelledby="photos">
+              <h2 id="photos">Photos</h2>
+              <ul>
+                {d.photos.map((photo) => (
+                  <li>
+                    {photo.src ? (
+                      <figure>
+                        <Image src={photo.src} alt={photo.alt} widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 50vw" />
+                        <figcaption>{photo.caption}</figcaption>
+                      </figure>
+                    ) : (
+                      <p class="empty"><Isi text={photo.caption} /></p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )
+    }
+
+    <nav class="next" aria-label="Next project">
+      <h2>Next: <a href={`/work/${next.id}`}>{next.data.shortTitle}</a></h2>
+      <p>{next.data.hook}</p>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .page-head h1 {
+    max-width: 26ch;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+  }
+  .notice {
+    margin: 0 0 1.5rem;
+    padding: 0.85rem 1.1rem;
+    border-left: 4px solid var(--accent-text);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .summary {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--bg-surface);
+  }
+  .summary h2 {
+    font-size: 1.35rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.1rem 2.5rem;
+    margin: 1.1rem 0 0;
+  }
+  dt {
+    color: var(--text-muted);
+  }
+  dd {
+    margin: 0;
+    color: var(--text-primary);
+  }
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .metrics strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+  }
+  .cover-frame {
+    height: clamp(14rem, 40vw, 26rem);
+    margin-top: 2rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  .prose {
+    max-width: 52ch;
+    margin: 0 auto;
+  }
+  .prose :global(h2) {
+    margin: 3.25rem 0 0.75rem;
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  }
+  .prose :global(strong) {
+    color: var(--text-primary);
+  }
+  .prose :global(details) {
+    margin: 1rem 0;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+  }
+  .prose :global(summary) {
+    padding: 0.7rem 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .prose :global(details ul) {
+    margin: 0 1.1rem 1.1rem;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.35rem;
+  }
+  .prose :global(table) {
+    width: 100%;
+    margin: 1.25rem 0;
+    border-collapse: collapse;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th),
+  .prose :global(td:first-child) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .film {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding-top: 4rem;
+  }
+  .film h2 {
+    margin-bottom: 1.25rem;
+  }
+  .photos {
+    padding-top: 4rem;
+  }
+  .photos ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+  .photos figure {
+    margin: 0;
+  }
+  .photos img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+  }
+  .empty {
+    display: grid;
+    place-items: center;
+    min-height: 11rem;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px dashed var(--text-muted);
+    border-radius: 0.6rem;
+  }
+  .next {
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .next a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+  @media (max-width: 40rem) {
+    .prose :global(thead) {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .prose :global(tr),
+    .prose :global(td) {
+      display: block;
+    }
+    .prose :global(tr) {
+      padding-block: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose :global(td) {
+      padding: 0.15rem 0;
+      border: 0;
+    }
+    .prose :global(td:nth-child(2))::before {
+      content: 'Before: ';
+      color: var(--text-muted);
+    }
+    .prose :global(td:nth-child(3))::before {
+      content: 'After: ';
+      color: var(--text-muted);
+    }
+  }
+</style>

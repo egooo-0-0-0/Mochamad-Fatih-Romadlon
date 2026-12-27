@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Isi from './Isi.astro';
+interface Props {
+  video: CollectionEntry<'videos'>;
+  heading?: 'h2' | 'h3';
+}
+const { video, heading: Heading = 'h2' } = Astro.props;
+const { title, year, roles, context, youtubeId, link } = video.data;
+---
+
+<article class="video">
+  <div class="frame">
+    {
+      youtubeId ? (
+        <button type="button" data-youtube={youtubeId} data-title={title} aria-label={`Play ${title}`}>
+          <img
+            src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
+            onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg'`}
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <span class="glass strong">Play video</span>
+        </button>
+      ) : link ? (
+        <a class="button" href={link.url}>Watch on {link.site}</a>
+      ) : (
+        <p><mark>[ISI: YouTube link for {title}]</mark></p>
+      )
+    }
+  </div>
+  <Heading><Isi text={title} /></Heading>
+  <p class="meta"><Isi text={roles} />, <Isi text={year} /></p>
+  <p><Isi text={context} /></p>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-youtube]').forEach((button) =>
+    button.addEventListener('click', () => {
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${button.dataset.youtube}?autoplay=1`;
+      player.title = button.dataset.title ?? 'Video';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      button.replaceWith(player);
+      player.focus();
+    }),
+  );
+</script>
+
+<style>
+  .frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--bg-surface);
+    text-align: center;
+  }
+  .frame p {
+    padding: 1rem;
+  }
+  .frame button {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .frame img,
+  .frame :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .frame span {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 99rem;
+    font: 600 1rem/1.4 var(--font);
+    color: var(--text-primary);
+  }
+  h2,
+  h3 {
+    margin: 1rem 0 0.15rem;
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 0.25rem 0 0;
+  }
+</style>

@@ -37,8 +37,9 @@ const work = defineCollection({
 
 const archive = defineCollection({
   loader: file('./src/content/archive/entries.yaml'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    photo: z.object({ src: image(), alt: z.string(), caption: z.string() }).optional(),
     year: z.number().optional(),
     type: z.enum([
       'Work',

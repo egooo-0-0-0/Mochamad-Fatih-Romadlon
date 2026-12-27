@@ -1,6 +1,10 @@
 # One entry per block. Leave out "year" when it is unknown; the entry then shows no year.
 - id: panco-2024
   title: Panasea, 1st place at PANCO 2024
+  photo:
+    src: ../../assets/panco-team.jpg
+    alt: Five young people in light jackets standing on a paved path in a green park
+    caption: Members of Team Panasea, PANCO 2024.
   year: 2024
   type: Award
   featured: true

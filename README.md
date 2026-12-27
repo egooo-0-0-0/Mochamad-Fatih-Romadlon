@@ -1,6 +1,6 @@
 # Portofolio Fatih Romadlon
 
-Web live: https://mocha-fatih-romadlon.netlify.app
+Web live: https://fatihromadlon.netlify.app
 
 Website portofolio (Astro, statis). Bahasa situs: Inggris.
 

@@ -22,6 +22,7 @@ photos:
   - { src: ../../assets/mamasa-interview.jpg, alt: 'Interview at a table, with the expedition team going through a questionnaire opposite the interviewee', caption: 'An interview in Mambi, Mamasa, in September 2025.' }
   - { src: ../../assets/mamasa-interviewees.jpg, alt: 'Expedition team members and three local men sitting on a carpet with coffee, biscuits and a printed questionnaire', caption: 'Sitting down with interviewees in Mamasa.' }
   - { src: ../../assets/mamasa-cocoa-chain.jpg, alt: 'Facilitators holding up a cocoa supply chain diagram on yellow paper in front of participants', caption: 'Showing the cocoa supply chain to participants at the focus group discussion.' }
+  - { src: ../../assets/mamasa-team.jpg, alt: 'Five people in navy expedition jackets standing with folded arms in front of a house and a green hillside', caption: 'The Mamasa team: four members and our team leader.' }
   - { alt: 'Coffee or cocoa farm', caption: '[ISI: photo of a coffee or cocoa farm]' }
   - { alt: 'Map or chart from the study', caption: '[ISI: one map or chart from the final report]' }
 ---

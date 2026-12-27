@@ -234,6 +234,12 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
     margin: 1.25rem 0 0;
     padding: 0;
   }
+  /* Four photos sit better as two rows of two than as three and one. */
+  @media (min-width: 40rem) {
+    .photos ul:has(> li:nth-child(4):last-child) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
   .photos figure {
     margin: 0;
   }

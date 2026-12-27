@@ -18,10 +18,11 @@ lon: 134.2
 cover: ../../assets/rice-dryer.jpg
 coverAlt: Red bed dryer with a grain stirrer on top, connected by a blower to a wood-fired furnace, inside the warehouse in Margorukun
 photos:
-  - { alt: 'Building the warehouse', caption: '[ISI: photo of the build, foundation or roof frame]' }
+  - { src: ../../assets/dryer-demonstration.jpg, alt: 'A team member with a microphone pushes a probe into the paddy in the dryer while officials in expedition vests lean over the edge to watch', caption: 'A teammate demonstrates the loaded dryer during the Minister of Transmigration’s visit on 30 October 2026.' }
+  - { src: ../../assets/dryer-training.jpg, alt: 'Group photo of residents, local officials and the expedition team in front of a banner for the rice dryer training', caption: 'Residents, local officials and the team at the dryer training in Margorukun.' }
+  - { src: ../../assets/dryer-warehouse.jpg, alt: 'Aerial view of a warehouse with a blue metal roof, solar panels and a chimney, next to a forest', caption: 'The warehouse from above, with solar panels and the furnace chimney on the roof. I took this with a drone.' }
+  - { src: ../../assets/dryer-sacks.jpg, alt: 'Two men lifting a large white sack of paddy inside the warehouse', caption: 'Moving sacks of paddy for the drying trial.' }
   - { alt: 'Survey interview', caption: '[ISI: photo of Fatih interviewing farmers]' }
-  - { alt: 'Demonstration to the Minister', caption: '[ISI: photo of the demonstration on 30 October 2026]' }
-  - { alt: 'Handover to BUMDes Margorukun', caption: '[ISI: photo of the training or handover]' }
 ---
 
 ## Aid machinery was already there, and nobody used it

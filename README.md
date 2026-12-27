@@ -44,6 +44,6 @@ H1 memakai Korplex, yang lisensinya cuma untuk pemakaian pribadi dan nggak boleh
 
 ## Online-kan
 
-Set `SITE_URL` ke domain asli waktu build supaya sitemap dan preview link benar.
+Di Netlify, alamat web buat sitemap dan preview link keisi otomatis. Di hosting lain, set `SITE_URL` ke domain asli waktu build.
 
 Peta: Natural Earth (public domain). Font isi: Gantari (OFL).

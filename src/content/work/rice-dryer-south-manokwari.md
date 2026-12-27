@@ -22,6 +22,7 @@ photos:
   - { src: ../../assets/dryer-training.jpg, alt: 'Group photo of residents, local officials and the expedition team in front of a banner for the rice dryer training', caption: 'Residents, local officials and the team at the dryer training in Margorukun.' }
   - { src: ../../assets/dryer-warehouse.jpg, alt: 'Aerial view of a warehouse with a blue metal roof, solar panels and a chimney, next to a forest', caption: 'The warehouse from above, with solar panels and the furnace chimney on the roof. I took this with a drone.' }
   - { src: ../../assets/dryer-sacks.jpg, alt: 'Two men lifting a large white sack of paddy inside the warehouse', caption: 'Moving sacks of paddy for the drying trial.' }
+  - { src: ../../assets/dryer-team.jpg, alt: 'Six people in navy expedition shirts and jackets standing in a row with folded arms', caption: 'The South Manokwari team: five members and our team leader.' }
   - { alt: 'Survey interview', caption: '[ISI: photo of Fatih interviewing farmers]' }
 ---
 

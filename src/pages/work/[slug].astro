@@ -89,10 +89,10 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
             <section class="photos" aria-labelledby="photos">
               <h2 id="photos">Photos</h2>
               <ul>
-                {photos.map((photo) => (
+                {photos.map((photo, i) => (
                   <li>
                     <figure>
-                      <Image src={photo.src!} alt={photo.alt} widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 50vw" />
+                      <Image src={photo.src!} alt={photo.alt} widths={[400, 800, 1200]} sizes={`(max-width: 40rem) 100vw, ${i === 0 && photos.length === 5 ? '72rem' : '50vw'}`} />
                       <figcaption>{photo.caption}</figcaption>
                     </figure>
                   </li>
@@ -234,10 +234,15 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
     margin: 1.25rem 0 0;
     padding: 0;
   }
-  /* Four photos sit better as two rows of two than as three and one. */
+  /* Four photos make two rows of two. Five start with one wide photo. */
   @media (min-width: 40rem) {
-    .photos ul:has(> li:nth-child(4):last-child) {
+    .photos ul:has(> li:nth-child(4):last-child),
+    .photos ul:has(> li:nth-child(5):last-child) {
       grid-template-columns: 1fr 1fr;
+    }
+    .photos li:first-child:nth-last-child(5) {
+      grid-column: 1 / -1;
+      max-width: none;
     }
   }
   .photos figure {

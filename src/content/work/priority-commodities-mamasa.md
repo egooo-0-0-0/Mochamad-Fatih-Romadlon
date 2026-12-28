@@ -54,6 +54,10 @@ The hardest part of the fieldwork was getting around. The roads were very diffic
 
 **Interviews before recommendations.** I ran structured interviews, transcribed them and coded them by theme using the Miles and Huberman model. Field observation at 4 sites covered infrastructure, social dynamics and public facilities.
 
+![A long school building across a rocky river, behind a suspension bridge with only its cables left](../../assets/mamasa-bridge.jpg)
+
+*A school in Mamasa, across the river from its broken bridge.*
+
 **A vote instead of a verdict.** I co-facilitated a focus group discussion where the community chose the priority commodities by vote. The trade-off is that a vote reflects who is in the room.
 
 <details>

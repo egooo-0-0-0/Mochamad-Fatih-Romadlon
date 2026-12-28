@@ -46,6 +46,16 @@ H1 memakai Korplex, yang lisensinya cuma untuk pemakaian pribadi dan nggak boleh
 
 ## Online-kan
 
-Setelan build Netlify ada di `netlify.toml`. Di Netlify, alamat web buat sitemap dan preview link keisi otomatis. Di hosting lain, set `SITE_URL` ke domain asli waktu build.
+Hosting: Cloudflare Pages, nyambung ke repo ini. Setelannya:
+
+| Setelan | Isi |
+|---|---|
+| Production branch | `claude/lucid-knuth-gnuxg5` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+Versi Node diambil dari `.node-version`. Alamat web buat sitemap dan preview link keisi otomatis. Kalau pakai domain sendiri, set `SITE_URL` ke domain itu waktu build.
+
+`netlify.toml` masih dipakai hosting lama di Netlify.
 
 Peta: Natural Earth (public domain). Font isi: Gantari (OFL).

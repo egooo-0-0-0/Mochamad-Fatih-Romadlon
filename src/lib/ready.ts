@@ -9,3 +9,6 @@ export const photoReady = (photo: CollectionEntry<'work'>['data']['photos'][numb
 
 export const videoReady = ({ data }: CollectionEntry<'videos'>) =>
   Boolean(data.youtubeId || data.link) && filled(data.title, data.year, data.roles, data.context);
+
+export const designReady = ({ data }: CollectionEntry<'designs'>) =>
+  filled(data.title, data.year ?? '', data.role, data.context, data.alt);

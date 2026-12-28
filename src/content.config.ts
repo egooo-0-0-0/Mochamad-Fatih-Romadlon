@@ -77,4 +77,22 @@ const videos = defineCollection({
   }),
 });
 
-export const collections = { work, archive, videos };
+const designs = defineCollection({
+  loader: file('./src/content/designs/designs.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      year: z.string().optional(),
+      role: z.string(),
+      context: z.string(),
+      order: z.number(),
+      /** What was cropped or blurred, if anything. */
+      note: z.string().optional(),
+      src: image(),
+      alt: z.string(),
+      /** Takes two columns, with the text beside the image. */
+      wide: z.boolean().default(false),
+    }),
+});
+
+export const collections = { work, archive, videos, designs };

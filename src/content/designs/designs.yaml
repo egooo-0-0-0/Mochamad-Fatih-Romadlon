@@ -1,0 +1,36 @@
+# One entry per block. "order" sets the position, lowest first. Use [ISI: ...] for missing text; the design stays hidden until it is filled.
+- id: panasea-poster
+  order: 1
+  title: Panasea competition poster
+  year: '2024'
+  role: Designed with a teammate
+  context: One page that explains the waste problem, the four features of the platform and how it would work. Panasea won 1st place at PANCO 2024, a national public administration competition. The poster is in Indonesian.
+  note: The team details at the bottom are cropped out and the QR code is blurred.
+  src: ../../assets/design-panasea-poster.jpg
+  wide: true
+  alt: Poster for Panasea, a beach clean-up platform, with palm trees and a pile of waste above an underwater scene that lists its features
+- id: mamasa-cacao
+  order: 4
+  title: Cacao, abundance of the land
+  year: '2025'
+  role: Content I helped create
+  context: An Instagram post about cocoa, one of the crops the Mamasa expedition studied. Posted for @tep_mambimehalaan.
+  src: ../../assets/design-mamasa-cacao.jpg
+  alt: Instagram post with a green cocoa pod hanging from a mossy tree above the words Cacao, abundance of the land
+- id: mamasa-sambabo
+  order: 3
+  title: Sambabo Waterfall
+  year: '2025'
+  role: Content I helped create
+  context: An Instagram post that introduces a waterfall in Mambi, one of the places in the expedition area.
+  src: ../../assets/design-mamasa-sambabo.jpg
+  alt: Instagram post with a tall waterfall on a misty cliff under the words Sambabo Waterfall
+- id: vocational-poster
+  order: 2
+  title: Vocational education and renewable energy poster
+  role: Made for a team competition entry
+  context: It argues that vocational schools can prepare students for renewable energy jobs, with training in school and in industry. Our entry did not win, but the poster was among the highest scored. The poster is in Indonesian.
+  note: The team details at the bottom are cropped out.
+  src: ../../assets/design-vocational-poster.jpg
+  wide: true
+  alt: Poster about vocational education and renewable energy, with a green school building, wind turbines and trees

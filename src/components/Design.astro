@@ -1,0 +1,47 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  design: CollectionEntry<'designs'>;
+}
+const { title, year, role, context, note, src, alt } = Astro.props.design.data;
+const full = await getImage({ src, format: 'webp', quality: 85 });
+---
+
+<article>
+  <a class="image" href={full.src} aria-label={`Open the full image: ${title}`}>
+    <Image src={src} alt={alt} widths={[400, 700, 1000]} sizes="(max-width: 48rem) 100vw, 32rem" />
+  </a>
+  <div>
+    <h3>{title}</h3>
+    <p class="role">{year ? `${role}, ${year}` : role}</p>
+    <p>{context}</p>
+    {note && <p class="note">{note}</p>}
+  </div>
+</article>
+
+<style>
+  .image {
+    display: block;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+  }
+  h3 {
+    margin: 1rem 0 0.25rem;
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 0 0 0.75rem;
+  }
+  .role {
+    color: var(--text-primary);
+  }
+  .note {
+    color: var(--text-muted);
+  }
+</style>

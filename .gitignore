@@ -7,3 +7,4 @@ dist/
 # Korplex is free for personal use only and may not be republished.
 # Keep the font file on your own machine / host, never in this public repo.
 public/fonts/korplex.*
+.wrangler/

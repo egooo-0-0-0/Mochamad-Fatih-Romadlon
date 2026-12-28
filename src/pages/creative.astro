@@ -2,14 +2,16 @@
 import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Design from '../components/Design.astro';
 import Video from '../components/Video.astro';
-import { videoReady } from '../lib/ready';
+import { designReady, videoReady } from '../lib/ready';
 import weeding from '../assets/drone-weeding.jpg';
 import paddy from '../assets/drone-paddy.jpg';
 import fields from '../assets/drone-fields.jpg';
 // Playable videos come first, starting with the featured one.
 const rank = (v: CollectionEntry<'videos'>) => (v.data.featured ? 2 : 0) + (v.data.youtubeId ? 1 : v.data.link ? 0.5 : 0);
 const videos = (await getCollection('videos', videoReady)).sort((a, b) => rank(b) - rank(a));
+const designs = (await getCollection('designs', designReady)).sort((a, b) => a.data.order - b.data.order);
 const drone = [
   { src: weeding, alt: 'Six people bending over rows of young rice, seen from directly above' },
   { src: paddy, alt: 'Six people working in a line across a bright green rice field' },
@@ -17,13 +19,22 @@ const drone = [
 ];
 ---
 
-<Base title="Videos" description="Field documentation from Mamasa and a video on Surabaya’s history, filmed and edited by Fatih Romadlon.">
+<Base title="Creative" description="Design, field documentation videos and drone photos by Fatih Romadlon.">
   <div class="wrap">
     <header class="page-head">
-      <h1>Videos from the field and the city</h1>
-      <p class="lead">Documentation from an expedition in Mamasa and a video on Surabaya’s old town. Each one lists what I did on it.</p>
+      <h1>Design, videos and drone photos</h1>
+      <p class="lead">The visual side of my work, from competition posters to field documentation. Each piece lists what I did on it.</p>
     </header>
-    <div class="grid">{videos.map((video) => <Video video={video} />)}</div>
+    {designs.length > 0 && (
+      <section aria-labelledby="design">
+        <h2 id="design">Design</h2>
+        <ul class="designs">{designs.map((design) => <li class:list={{ wide: design.data.wide }}><Design design={design} /></li>)}</ul>
+      </section>
+    )}
+    <section aria-labelledby="videos">
+      <h2 id="videos">Videos</h2>
+      <div class="grid">{videos.map((video) => <Video video={video} heading="h3" />)}</div>
+    </section>
     <section class="drone" aria-labelledby="drone">
       <h2 id="drone">Drone photos from South Manokwari</h2>
       <p>Rice fields, photographed during the <a href="/work/rice-dryer-south-manokwari">rice dryer project</a> in West Papua, 2026.</p>
@@ -42,8 +53,46 @@ const drone = [
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
     gap: 3rem 2rem;
   }
-  .drone {
+  section + section {
     margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+  .grid,
+  .designs {
+    margin-top: 1.5rem;
+  }
+  .designs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 3rem 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .designs li {
+    max-width: none;
+    margin: 0;
+  }
+  @media (min-width: 48rem) {
+    .designs .wide {
+      grid-column: 1 / -1;
+    }
+    .designs .wide :global(article) {
+      display: grid;
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+  }
+  @media (min-width: 72rem) {
+    .designs .wide {
+      grid-column: span 2;
+    }
+    .designs .wide :global(article) {
+      grid-template-columns: 3fr 2fr;
+      align-items: start;
+    }
+    .designs .wide :global(h3) {
+      margin-top: 0;
+    }
   }
   .drone ul {
     display: grid;

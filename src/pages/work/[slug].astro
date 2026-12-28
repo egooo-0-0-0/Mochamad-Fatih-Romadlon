@@ -181,6 +181,20 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Interview acces
   .prose :global(strong) {
     color: var(--text-primary);
   }
+  /* A paragraph of images in the Markdown becomes one row. */
+  .prose :global(p:has(> img)) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+  .prose :global(p > img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+  }
   .prose :global(details) {
     margin: 1rem 0;
     border: 1px solid var(--line);

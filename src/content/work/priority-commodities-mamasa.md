@@ -23,13 +23,18 @@ photos:
   - { src: ../../assets/mamasa-interviewees.jpg, alt: 'Expedition team members and three local men sitting on a carpet with coffee, biscuits and a printed questionnaire', caption: 'Sitting down with interviewees in Mamasa.' }
   - { src: ../../assets/mamasa-cocoa-chain.jpg, alt: 'Facilitators holding up a cocoa supply chain diagram on yellow paper in front of participants', caption: 'Showing the cocoa supply chain to participants at the focus group discussion.' }
   - { src: ../../assets/mamasa-team.jpg, alt: 'Five people in navy expedition jackets standing with folded arms in front of a house and a green hillside', caption: 'The Mamasa team: four members and our team leader.' }
-  - { alt: 'Coffee or cocoa farm', caption: '[ISI: photo of a coffee or cocoa farm]' }
   - { alt: 'Map or chart from the study', caption: '[ISI: one map or chart from the final report]' }
 ---
 
 ## Four options, and no shared answer
 
 The Mambi Mehalaan transmigration area in Mamasa Regency grows coffee, cocoa, patchouli and food crops. Supporting all of them equally would spread effort thin.
+
+![Coffee cherries ripening on a branch](../../assets/mamasa-coffee.jpg)
+![Dark red cocoa pods on a tree](../../assets/mamasa-cocoa.jpg)
+![Patchouli plants with bright green leaves](../../assets/mamasa-patchouli.jpg)
+
+*From left: coffee, cocoa and patchouli in Mamasa.*
 
 The study had to answer two questions. Which commodities have real potential here, and which ones do the people growing them want to back?
 

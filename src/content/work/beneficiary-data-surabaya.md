@@ -20,7 +20,7 @@ coverAlt: A person in a dark denim shirt leaning towards a laptop with a blurred
 video: surabaya-culture
 photos:
   - { src: ../../assets/surabaya-charts.jpg, alt: 'Two people seen from behind, looking at charts in a spreadsheet on a laptop', caption: 'Going over charts in Excel.' }
-  - { src: ../../assets/surabaya-documents.jpg, alt: 'A group sitting on a tiled floor around printed documents', caption: 'Going through documents during an outreach session. The papers are blurred on purpose.' }
+  - { src: ../../assets/surabaya-documents.jpg, alt: 'A group sitting on a tiled floor around printed documents', caption: 'Reviewing records with Rumah Padat Karya managers during an inspection visit. The papers are blurred on purpose.' }
   - { src: ../../assets/surabaya-video-scene.jpg, alt: 'Actors dressed as independence fighters and uniformed soldiers grapple in front of a white building', caption: 'A scene from the culture competition video.' }
   - { alt: 'Example of a validation table', caption: '[ISI: screenshot of a validation table made with dummy data]' }
 ---
@@ -86,9 +86,9 @@ The Economic Division used the cleaned data when distributing support and coachi
 | Program data | 22 rounds to organize | Managed as one body of data |
 | Direction | Program running | SWOT analysis with recommendations |
 
-## The internship also covered outreach and video
+## Site visits and video
 
-Data was the main part of my work, but not all of it. The internship also included outreach sessions.
+Data was the main part of my work, but not all of it. The internship also included inspection visits to Rumah Padat Karya sites, where I guided the managers on their records and reporting.
 
 I was also camera operator and motion editor on a video for a culture competition. It tells the history of Jalan Rajawali, a street in Surabaya's old town.
 

@@ -32,12 +32,12 @@
 - id: podcast-genbi
   title: 'Suara Pembangunan podcast: winning the GenBI scholarship'
   year: '2023'
-  roles: '[ISI: role in this podcast, for example camera, audio, editing or host]'
+  roles: Camera operator
   context: A HIMADEV ITS podcast episode, in Indonesian.
   youtubeId: HmpF9DDxCMI
 - id: podcast-kahima
   title: 'Suara Pembangunan podcast: leading a student association at ITS'
   year: '2023'
-  roles: '[ISI: role in this podcast, for example camera, audio, editing or host]'
+  roles: Camera operator
   context: A HIMADEV ITS podcast episode, in Indonesian.
   youtubeId: riLcJQaZWpY

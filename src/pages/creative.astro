@@ -8,9 +8,11 @@ import { designReady, videoReady } from '../lib/ready';
 import weeding from '../assets/drone-weeding.jpg';
 import paddy from '../assets/drone-paddy.jpg';
 import fields from '../assets/drone-fields.jpg';
-// Playable videos come first, starting with the featured one.
+// Playable videos come first, starting with the featured one, then the newest.
 const rank = (v: CollectionEntry<'videos'>) => (v.data.featured ? 2 : 0) + (v.data.youtubeId ? 1 : v.data.link ? 0.5 : 0);
-const videos = (await getCollection('videos', videoReady)).sort((a, b) => rank(b) - rank(a));
+const videos = (await getCollection('videos', videoReady)).sort(
+  (a, b) => rank(b) - rank(a) || b.data.year.localeCompare(a.data.year),
+);
 const designs = (await getCollection('designs', designReady)).sort((a, b) => a.data.order - b.data.order);
 const drone = [
   { src: weeding, alt: 'Six people bending over rows of young rice, seen from directly above' },

@@ -13,7 +13,7 @@
   order: 4
   title: Cacao, abundance of the land
   year: '2025'
-  role: Content I helped create
+  role: Designed by me
   context: An Instagram post about cocoa, one of the crops the Mamasa expedition studied. Posted for @tep_mambimehalaan.
   src: ../../assets/design-mamasa-cacao.jpg
   alt: Instagram post with a green cocoa pod hanging from a mossy tree above the words Cacao, abundance of the land
@@ -21,7 +21,7 @@
   order: 5
   title: Fourth week in Mamasa
   year: '2025'
-  role: Content I helped create
+  role: Designed by me
   context: A weekly update with an interview, teamwork and the landscape around the villages.
   src: ../../assets/design-mamasa-week-4.jpg
   alt: Instagram post titled 4th Week, with a team member in front of mountains and four field photos above
@@ -29,7 +29,7 @@
   order: 6
   title: Third week in Mamasa
   year: '2025'
-  role: Content I helped create
+  role: Designed by me
   context: A weekly update about the team itself, on the road and between visits.
   src: ../../assets/design-mamasa-week-3.jpg
   alt: Instagram post titled 3rd Week, stronger bond, with the expedition team on a village road and three smaller photos below
@@ -37,14 +37,14 @@
   order: 3
   title: Sambabo Waterfall
   year: '2025'
-  role: Content I helped create
+  role: Designed by me
   context: An Instagram post that introduces a waterfall in Mambi, one of the places in the expedition area.
   src: ../../assets/design-mamasa-sambabo.jpg
   alt: Instagram post with a tall waterfall on a misty cliff under the words Sambabo Waterfall
 - id: vocational-poster
   order: 2
   title: Vocational education and renewable energy poster
-  role: Made for a team competition entry
+  role: Designed by me for a team entry
   context: It argues that vocational schools can prepare students for renewable energy jobs, with training in school and in industry. Our entry did not win, but the poster was among the highest scored. The poster is in Indonesian.
   note: The team details at the bottom are cropped out.
   src: ../../assets/design-vocational-poster.jpg

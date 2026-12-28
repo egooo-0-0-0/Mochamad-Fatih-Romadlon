@@ -30,6 +30,10 @@ photos:
 
 Farmers in the Momiwaren transmigration area grow rice, but harvested paddy has to be dried before it can be stored or milled. Our assignment was to build a dryer that would improve post-harvest quality.
 
+![Aerial view of golden paddy spread on tarps along the side of a paved road](../../assets/dryer-road-drying.jpg)
+
+*Paddy drying on tarps along a road, seen from above.*
+
 During the survey we found a 10-ton dryer from an earlier aid program, abandoned. Building a machine was only half the job. The other half was finding a place, a fuel supply and an organization that could keep it running after we left.
 
 ## My role was to keep everyone in the same conversation
@@ -52,7 +56,11 @@ The talks ended with BUMDes Mandiri Sejahtera, in Margorukun, as the manager. It
 
 **Site: a warehouse the village first hesitated to approve.** We had shortlisted sites with SWOT and multi-criteria decision analysis, based on interviews in 6 villages. The village government was unsure about our request for a building to house the machine. The team's commitment helped, and the turning point was the Minister of Transmigration coming to the site. After that visit, the village approved the warehouse, and the BUMDes guaranteed the machine's security.
 
-**Fuel: sawdust and scrap wood.** I compared the availability and cost of furnace fuels. Waste from local wood businesses came out cheaper than rice husks or firewood.
+**Fuel: sawdust and scrap wood.** On our survey we saw a lot of waste being thrown away, so we set out to use it as furnace fuel. I compared the availability and cost of furnace fuels. Waste from local wood businesses came out cheaper than rice husks or firewood.
+
+![The warehouse with its timber frame and part of the roof in place](../../assets/dryer-build-roof.jpg)
+
+*The warehouse under construction.*
 
 <details>
 <summary>What we built and tested</summary>

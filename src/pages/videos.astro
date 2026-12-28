@@ -1,11 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import { videoReady } from '../lib/ready';
+import weeding from '../assets/drone-weeding.jpg';
+import paddy from '../assets/drone-paddy.jpg';
+import fields from '../assets/drone-fields.jpg';
 // Playable videos come first, starting with the featured one.
 const rank = (v: CollectionEntry<'videos'>) => (v.data.featured ? 2 : 0) + (v.data.youtubeId ? 1 : v.data.link ? 0.5 : 0);
 const videos = (await getCollection('videos', videoReady)).sort((a, b) => rank(b) - rank(a));
+const drone = [
+  { src: weeding, alt: 'Six people bending over rows of young rice, seen from directly above' },
+  { src: paddy, alt: 'Six people working in a line across a bright green rice field' },
+  { src: fields, alt: 'Wide rice fields crossed by a straight road under a grey sky' },
+];
 ---
 
 <Base title="Videos" description="Field documentation from Mamasa and a video on Surabaya’s history, filmed and edited by Fatih Romadlon.">
@@ -15,6 +24,15 @@ const videos = (await getCollection('videos', videoReady)).sort((a, b) => rank(b
       <p class="lead">Documentation from an expedition in Mamasa and a video on Surabaya’s old town. Each one lists what I did on it.</p>
     </header>
     <div class="grid">{videos.map((video) => <Video video={video} />)}</div>
+    <section class="drone" aria-labelledby="drone">
+      <h2 id="drone">Drone photos from South Manokwari</h2>
+      <p>Rice fields, photographed during the <a href="/work/rice-dryer-south-manokwari">rice dryer project</a> in West Papua, 2026.</p>
+      <ul>
+        {drone.map((photo) => (
+          <li><Image src={photo.src} alt={photo.alt} widths={[400, 800, 1200]} sizes="(max-width: 40rem) 100vw, 40vw" /></li>
+        ))}
+      </ul>
+    </section>
   </div>
 </Base>
 
@@ -23,5 +41,26 @@ const videos = (await getCollection('videos', videoReady)).sort((a, b) => rank(b
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
     gap: 3rem 2rem;
+  }
+  .drone {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+  .drone ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .drone li {
+    max-width: none;
+    margin: 0;
+  }
+  .drone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
   }
 </style>

@@ -1,6 +1,6 @@
 # Portofolio Fatih Romadlon
 
-Web live: https://fatihromadlon.netlify.app
+Web live: https://mochamad-fatih-romadlon.romadhonfatih8989.workers.dev
 
 Website portofolio (Astro, statis). Bahasa situs: Inggris.
 
@@ -48,7 +48,7 @@ H1 memakai Korplex, yang lisensinya cuma untuk pemakaian pribadi dan nggak boleh
 
 Hosting: Cloudflare Workers (static assets), nyambung ke repo ini lewat Workers Builds. Setelannya ada di `wrangler.jsonc`, dan `name` di situ harus sama dengan nama project di dashboard Cloudflare. Production branch: `claude/lucid-knuth-gnuxg5`. Deploy command: `npx wrangler deploy`.
 
-Versi Node diambil dari `.node-version`. Set `SITE_URL` ke alamat web waktu build, buat sitemap dan preview link.
+Versi Node diambil dari `.node-version`. Alamat web buat sitemap dan preview link ditulis di `astro.config.mjs`, jadi ganti di situ kalau alamatnya berubah.
 
 `netlify.toml` masih dipakai hosting lama di Netlify.
 

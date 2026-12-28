@@ -39,6 +39,7 @@ export const alsoSkills = [
   'After Effects',
   'Canva',
   'Photography',
+  'Hands-on building work',
   'English to Indonesian subtitling',
   'Basic Japanese',
 ];

@@ -50,6 +50,12 @@ When the Minister of Transmigration visited on 12 September 2026, I ran the show
 
 *OBS Studio and the projector, ready for the event.*
 
+The job was physical too. I joined the hands-on building work alongside the coordination.
+
+![A person crouching beside a metal chimney on a roof, with solar panels in the foreground](../../assets/dryer-chimney.jpg)
+
+*Work on the furnace chimney, next to the solar panels on the warehouse roof.*
+
 ## Three decisions shaped the project
 
 **Owner: the village enterprise, after a real disagreement.** Before the site was settled, we split the work. I went to the government offices while my teammates talked with residents. We came back with two answers: some residents wanted the farmer group association (Gapoktan) to manage the dryer, while the government side preferred the BUMDes.

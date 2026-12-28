@@ -1,6 +1,6 @@
 # Portofolio Fatih Romadlon
 
-Web live: https://mochamad-fatih-romadlon.romadhonfatih8989.workers.dev
+Web live: https://portofolio.fatihromadlon.workers.dev
 
 Website portofolio (Astro, statis). Bahasa situs: Inggris.
 

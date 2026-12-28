@@ -44,6 +44,12 @@ Together we arranged outreach sessions, settled where the dryer would go, and fo
 
 I also met often with other teams, so our program stayed in line with the direction set by ITS. Inside our own team of five members and a team leader, I gave input on the methods and took part in the decisions on how to build the dryer. We had four months, from the first survey to the handover.
 
+When the Minister of Transmigration visited on 12 September 2026, I ran the show from OBS Studio, controlling everything from the backdrop on screen to the audio.
+
+![Laptop running OBS Studio next to a projector on a wooden table](../../assets/dryer-obs.jpg)
+
+*OBS Studio and the projector, ready for the event.*
+
 ## Three decisions shaped the project
 
 **Owner: the village enterprise, after a real disagreement.** Before the site was settled, we split the work. I went to the government offices while my teammates talked with residents. We came back with two answers: some residents wanted the farmer group association (Gapoktan) to manage the dryer, while the government side preferred the BUMDes.

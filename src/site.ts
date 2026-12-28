@@ -35,6 +35,7 @@ export const alsoSkills = [
   'Claude Code',
   'Basic web UI design',
   'Live broadcasting (student events)',
+  'OBS Studio (event visuals and audio)',
   'After Effects',
   'Canva',
   'Photography',

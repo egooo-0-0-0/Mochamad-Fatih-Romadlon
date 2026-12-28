@@ -1,0 +1,11 @@
+{
+  // The name must match the project name in the Cloudflare dashboard.
+  "name": "mochamad-fatih-romadlon",
+  "compatibility_date": "2026-12-01",
+  // Builds the site on every deploy, even when the dashboard has no build command.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -46,15 +46,9 @@ H1 memakai Korplex, yang lisensinya cuma untuk pemakaian pribadi dan nggak boleh
 
 ## Online-kan
 
-Hosting: Cloudflare Pages, nyambung ke repo ini. Setelannya:
+Hosting: Cloudflare Workers (static assets), nyambung ke repo ini lewat Workers Builds. Setelannya ada di `wrangler.jsonc`, dan `name` di situ harus sama dengan nama project di dashboard Cloudflare. Production branch: `claude/lucid-knuth-gnuxg5`. Deploy command: `npx wrangler deploy`.
 
-| Setelan | Isi |
-|---|---|
-| Production branch | `claude/lucid-knuth-gnuxg5` |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-
-Versi Node diambil dari `.node-version`. Alamat web buat sitemap dan preview link keisi otomatis. Kalau pakai domain sendiri, set `SITE_URL` ke domain itu waktu build.
+Versi Node diambil dari `.node-version`. Set `SITE_URL` ke alamat web waktu build, buat sitemap dan preview link.
 
 `netlify.toml` masih dipakai hosting lama di Netlify.
 

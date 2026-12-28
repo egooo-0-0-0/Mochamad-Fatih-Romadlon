@@ -83,7 +83,7 @@ The vote put them in this order:
 
 Coffee is also the commodity I drafted the business plan for.
 
-Three expedition groups, including ours, shared their progress on one Instagram account: [@tep_mambimehalaan](https://www.instagram.com/tep_mambimehalaan/).
+I also helped create content for the Instagram account that three expedition groups, including ours, ran together: [@tep_mambimehalaan](https://www.instagram.com/tep_mambimehalaan/).
 
 ## Work on coffee has continued
 

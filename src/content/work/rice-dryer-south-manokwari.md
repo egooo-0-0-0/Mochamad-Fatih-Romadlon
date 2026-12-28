@@ -85,7 +85,7 @@ The talks ended with BUMDes Mandiri Sejahtera, in Margorukun, as the manager. It
 
 We demonstrated the dryer to the Minister of Transmigration during his visit on 30 October 2026. The project reached 100% of its target output.
 
-The team documented the program on Instagram: [@tep_oransbari_its_official](https://www.instagram.com/tep_oransbari_its_official/).
+I also helped create content for the team's Instagram account, which documented the program: [@tep_oransbari_its_official](https://www.instagram.com/tep_oransbari_its_official/).
 
 ## After the handover, people lined up to use it
 

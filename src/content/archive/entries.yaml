@@ -76,7 +76,21 @@
     - { url: 'https://www.youtube.com/watch?v=riLcJQaZWpY', label: 'Podcast on leading a student association at ITS (in Indonesian)' }
   details:
     - Produced video reports, podcasts and live streams of department, institute and international events.
+    - Set up a photo booth for a graduation event.
     - Expert staff, April 2023 to March 2024.
+  photos:
+    - src: ../../assets/himadev-team.jpg
+      alt: Nine students making hand signs for a group photo, some in cream and green jackets
+      caption: The HIMADEV media team, 2023.
+    - src: ../../assets/himadev-studio-test.jpg
+      alt: Two students in headphones adjusting microphones beside an audio mixer in a studio
+      caption: Testing the microphones and mixer in the studio.
+    - src: ../../assets/himadev-podcast.jpg
+      alt: Two students at a table with microphones and headphones in a studio lined with black acoustic foam
+      caption: The studio we used for podcasts.
+    - src: ../../assets/himadev-photobooth.jpg
+      alt: Camera on a tripod, its screen showing one person on a stool and another arranging flowers beside a backdrop
+      caption: Setting up the photo booth for a graduation event.
 - id: himadev-advocacy
   title: Student advocacy, HIMADEV ITS
   year: 2022

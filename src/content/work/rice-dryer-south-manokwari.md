@@ -21,6 +21,7 @@ photos:
   - { src: ../../assets/dryer-demonstration.jpg, alt: 'A team member with a microphone pushes a probe into the paddy in the dryer while officials in expedition vests lean over the edge to watch', caption: 'A teammate demonstrates the loaded dryer during the Minister of Transmigration’s visit on 30 October 2026.' }
   - { src: ../../assets/dryer-training.jpg, alt: 'Group photo of residents, local officials and the expedition team in front of a banner for the rice dryer training', caption: 'Residents, local officials and the team at the dryer training in Margorukun.' }
   - { src: ../../assets/dryer-warehouse.jpg, alt: 'Aerial view of a warehouse with a blue metal roof, solar panels and a chimney, next to a forest', caption: 'The warehouse from above, with solar panels and the furnace chimney on the roof. I took this with a drone.' }
+  - { src: ../../assets/dryer-loading.jpg, alt: 'Four people moving large white sacks on and around a pickup truck', caption: 'Moving sacks of paddy with a pickup truck.' }
   - { src: ../../assets/dryer-sacks.jpg, alt: 'Two men lifting a large white sack of paddy inside the warehouse', caption: 'Moving sacks of paddy for the drying trial.' }
   - { src: ../../assets/dryer-team.jpg, alt: 'Six people in navy expedition shirts and jackets standing in a row with folded arms', caption: 'The South Manokwari team: five members and our team leader.' }
   - { alt: 'Survey interview', caption: '[ISI: photo of Fatih interviewing farmers]' }
@@ -41,6 +42,10 @@ During the survey we found a 10-ton dryer from an earlier aid program, abandoned
 Coordination was my main job, every day. As the team's government liaison (Koordinator Instansi), I worked with the regency government, the Office of Manpower and Transmigration, the Oransbari District Office and village governments. Village-owned enterprises (BUMDes) and farmer group associations were part of the same conversation.
 
 Together we arranged outreach sessions, settled where the dryer would go, and followed up on whatever needed more than one office to agree. I brought the results back to my team.
+
+![Three people in expedition vests talking with a man in a light blue shirt between rice fields](../../assets/dryer-field-talk.jpg)
+
+*Talking in the rice fields during the expedition.*
 
 I also met often with other teams, so our program stayed in line with the direction set by ITS. Inside our own team of five members and a team leader, I gave input on the methods and took part in the decisions on how to build the dryer. We had four months, from the first survey to the handover.
 
@@ -70,9 +75,15 @@ The talks ended with BUMDes Mandiri Sejahtera, in Margorukun, as the manager. It
 
 **Fuel: sawdust and scrap wood.** On our survey we saw a lot of waste being thrown away, so we set out to use it as furnace fuel. I compared the availability and cost of furnace fuels. Waste from local wood businesses came out cheaper than rice husks or firewood.
 
-![The warehouse with its timber frame and part of the roof in place](../../assets/dryer-build-roof.jpg)
+![Two people standing beside a tall pile of rice husks, partly burnt](../../assets/dryer-husks.jpg)
 
-*The warehouse under construction.*
+*Rice husks, part of the unused waste we came across during the survey.*
+
+![Four people among the first timber posts and beams on a gravel plot](../../assets/dryer-build-start.jpg)
+![The warehouse with its timber frame and part of the roof in place](../../assets/dryer-build-roof.jpg)
+![People mixing cement under the finished roof frame](../../assets/dryer-build-frame.jpg)
+
+*Building the dryer warehouse, from left: the first posts, the roof, and mixing cement.*
 
 <details>
 <summary>What we built and tested</summary>

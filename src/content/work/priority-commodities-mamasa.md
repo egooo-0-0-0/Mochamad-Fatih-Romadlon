@@ -46,6 +46,10 @@ I analyzed socio-economic conditions across 7 subdistricts and interviewed more 
 
 The hardest part of the fieldwork was getting around. The roads were very difficult, and that was also the main reason the area struggled to develop. Farm products could not move smoothly from the villages to buyers.
 
+![Seven people in navy expedition jackets sitting on an off-road jeep on a grassy track through green hills](../../assets/mamasa-jeep.jpg)
+
+*On the way to survey a remote part of the area that was hard to reach.*
+
 ## Evidence first, then a vote
 
 **Interviews before recommendations.** I ran structured interviews, transcribed them and coded them by theme using the Miles and Huberman model. Field observation at 4 sites covered infrastructure, social dynamics and public facilities.

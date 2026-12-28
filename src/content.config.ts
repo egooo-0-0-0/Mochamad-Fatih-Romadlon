@@ -57,6 +57,7 @@ const archive = defineCollection({
     details: z.array(z.string()).default([]),
     link: z.url().optional(),
     linkLabel: z.string().optional(),
+    videos: z.array(z.object({ url: z.url(), label: z.string() })).default([]),
     featured: z.boolean().default(false),
   }),
 });

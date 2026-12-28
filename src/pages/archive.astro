@@ -61,6 +61,9 @@ const years = count(entries.flatMap((e) => (e.data.year ? [String(e.data.year)] 
                   <ul>{data.details.map((x) => <li>{x}</li>)}</ul>
                 </details>
               )}
+              {data.videos.length > 0 && (
+                <ul class="watch">{data.videos.map((v) => <li><a class="link" href={v.url}>{v.label}</a></li>)}</ul>
+              )}
               {data.link && <a class="link" href={data.link}>{data.linkLabel ?? `Open ${data.title}`}</a>}
             </div>
             <p class="meta kind">{data.type}</p>
@@ -184,6 +187,11 @@ const years = count(entries.flatMap((e) => (e.data.year ? [String(e.data.year)] 
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+  }
+  .watch {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
   }
   @media (max-width: 52rem) {
     .filters:not([hidden]) {

@@ -83,6 +83,8 @@ The vote put them in this order:
 
 Coffee is also the commodity I drafted the business plan for.
 
+Three expedition groups, including ours, shared their progress on one Instagram account: [@tep_mambimehalaan](https://www.instagram.com/tep_mambimehalaan/).
+
 ## Work on coffee has continued
 
 In Ekspedisi Patriot 2026, a team from Universitas Brawijaya has been developing a coffee drying facility for the area. Coffee was the community's first choice in our vote.

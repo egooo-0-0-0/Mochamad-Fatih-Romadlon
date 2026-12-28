@@ -5,19 +5,32 @@ import Base from '../layouts/Base.astro';
 import Design from '../components/Design.astro';
 import Video from '../components/Video.astro';
 import { designReady, videoReady } from '../lib/ready';
+import boat from '../assets/drone-boat.jpg';
+import dusk from '../assets/drone-dusk.jpg';
+import harvester from '../assets/drone-harvester.jpg';
+import harvestVisit from '../assets/drone-harvest-visit.jpg';
+import pier from '../assets/drone-pier.jpg';
+import pierCorner from '../assets/drone-pier-corner.jpg';
+import rows from '../assets/drone-rows.jpg';
+import sea from '../assets/drone-sea.jpg';
 import weeding from '../assets/drone-weeding.jpg';
-import paddy from '../assets/drone-paddy.jpg';
-import fields from '../assets/drone-fields.jpg';
 // Playable videos come first, starting with the featured one, then the newest.
 const rank = (v: CollectionEntry<'videos'>) => (v.data.featured ? 2 : 0) + (v.data.youtubeId ? 1 : v.data.link ? 0.5 : 0);
 const videos = (await getCollection('videos', videoReady)).sort(
   (a, b) => rank(b) - rank(a) || b.data.year.localeCompare(a.data.year),
 );
 const designs = (await getCollection('designs', designReady)).sort((a, b) => a.data.order - b.data.order);
+// Rows of three on wide screens: landscape, portrait, landscape.
 const drone = [
-  { src: weeding, alt: 'Six people bending over rows of young rice, seen from directly above' },
-  { src: paddy, alt: 'Six people working in a line across a bright green rice field' },
-  { src: fields, alt: 'Wide rice fields crossed by a straight road under a grey sky' },
+  { src: boat, caption: 'A fishing boat on the beach', alt: 'A long blue outrigger boat at the edge of the surf, with people standing beside it on a grey pebble beach' },
+  { src: pier, caption: 'A ship at the pier', alt: 'A white ship moored at a T-shaped pier in deep blue water, next to a green coast' },
+  { src: harvester, caption: 'Harvesting rice by machine', alt: 'A combine harvester in a golden rice field, with two people working beside it' },
+  { src: rows, caption: 'Weeding a rice field by hand', alt: 'Six people in a line, bending over bright green rows of young rice' },
+  { src: pierCorner, caption: 'The corner of the pier', alt: 'A concrete pier corner with yellow and black edges against dark blue sea, with three people sitting on it, seen from directly above' },
+  { src: sea, caption: 'A small boat offshore', alt: 'One small blue boat alone on a calm sea under a pale sky' },
+  { src: harvestVisit, caption: 'Rice harvest during the Minister of Transmigration’s visit, 30 October 2026', alt: 'A crowd on a road at the edge of a ripe rice field, some of them in green conical hats' },
+  { src: dusk, caption: 'The pier at the end of the day', alt: 'A ship at a pier in a dark bay, with evening light reflected on the water' },
+  { src: weeding, caption: 'Weeding, seen from directly above', alt: 'Six people bending over rows of young rice, seen from directly above' },
 ];
 ---
 
@@ -39,10 +52,15 @@ const drone = [
     </section>
     <section class="drone" aria-labelledby="drone">
       <h2 id="drone">Drone photos from South Manokwari</h2>
-      <p>Rice fields, photographed during the <a href="/work/rice-dryer-south-manokwari">rice dryer project</a> in West Papua, 2026.</p>
+      <p>Rice fields and coast, photographed during the <a href="/work/rice-dryer-south-manokwari">rice dryer project</a> in West Papua, 2026.</p>
       <ul>
         {drone.map((photo) => (
-          <li><Image src={photo.src} alt={photo.alt} widths={[400, 800, 1200]} sizes="(max-width: 40rem) 100vw, 40vw" /></li>
+          <li>
+            <figure>
+              <Image src={photo.src} alt={photo.alt} widths={[400, 800, 1100]} sizes="(max-width: 48rem) 100vw, 24rem" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          </li>
         ))}
       </ul>
     </section>
@@ -98,15 +116,26 @@ const drone = [
   }
   .drone ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
+    gap: 1.5rem 1.25rem;
     margin: 1.5rem 0 0;
     padding: 0;
     list-style: none;
   }
+  @media (min-width: 48rem) {
+    .drone ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
   .drone li {
     max-width: none;
     margin: 0;
+  }
+  .drone figure {
+    margin: 0;
+  }
+  .drone figcaption {
+    margin-top: 0.6rem;
+    line-height: 1.45;
   }
   .drone img {
     display: block;

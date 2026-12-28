@@ -6,7 +6,7 @@ client: Ministry of Transmigration × ITS (Ekspedisi Patriot 2025)
 role: Research Analyst and Field Coordinator
 team: 4 members from geomatics, statistics, information systems and development studies, plus a team leader
 timeline: August to December 2025
-outcome: The community voted coffee its first priority, followed by cocoa, patchouli, corn and rice.
+outcome: The community voted coffee first. In 2026, a follow-up team worked on a coffee drying house in the area.
 metrics:
   - { value: '20+', label: 'stakeholders interviewed' }
   - { value: '7', label: 'subdistricts analyzed' }
@@ -98,8 +98,10 @@ Coffee is also the commodity I drafted the business plan for.
 
 I also helped create content for the Instagram account that three expedition groups, including ours, ran together: [@tep_mambimehalaan](https://www.instagram.com/tep_mambimehalaan/).
 
-## Work on coffee has continued
+## The coffee recommendation got a follow-up
 
-In Ekspedisi Patriot 2026, a team from Universitas Brawijaya has been developing a coffee drying facility for the area. Coffee was the community's first choice in our vote.
+Our team recommended coffee, and the next expedition built on it. In Ekspedisi Patriot 2026, a team from Universitas Brawijaya worked on a coffee drying house in the Rano transmigration area.
+
+In November 2026 they shared that they were finishing the building and evaluating the drying results. Their progress is on Instagram: [@ekspedisimambimehalaan](https://www.instagram.com/ekspedisimambimehalaan/).
 
 If I did this again, I would put more weight on infrastructure, roads above all. Better roads would let farmers move what they grow to market more easily, whichever commodity comes first.

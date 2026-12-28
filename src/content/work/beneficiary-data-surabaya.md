@@ -15,10 +15,11 @@ order: 2
 place: Surabaya, East Java
 lat: -7.26
 lon: 112.75
-cover: ../../assets/surabaya-excel.jpg
-coverAlt: A person in a dark denim shirt leaning towards a laptop with a blurred spreadsheet in an office
+cover: ../../assets/surabaya-internship.jpg
+coverAlt: Two people in batik shirts with their arms crossed, in front of a white building with red and white drapes
 video: surabaya-culture
 photos:
+  - { src: ../../assets/surabaya-excel.jpg, alt: 'A person in a dark denim shirt leaning towards a laptop with a blurred spreadsheet in an office', caption: 'Working through a spreadsheet at the office. The screen is blurred on purpose.' }
   - { src: ../../assets/surabaya-charts.jpg, alt: 'Two people seen from behind, looking at charts in a spreadsheet on a laptop', caption: 'Going over charts in Excel.' }
   - { src: ../../assets/surabaya-documents.jpg, alt: 'A group sitting on a tiled floor around printed documents', caption: 'Reviewing records with Rumah Padat Karya managers during an inspection visit. The papers are blurred on purpose.' }
   - { src: ../../assets/surabaya-video-scene.jpg, alt: 'Actors dressed as independence fighters and uniformed soldiers grapple in front of a white building', caption: 'A scene from the culture competition video.' }

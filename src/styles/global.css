@@ -248,6 +248,27 @@ a {
     padding-left: 0;
   }
 }
+/* Keeps the name, theme and menu buttons on one row on small phones. */
+@media (max-width: 24rem) {
+  .site-header nav {
+    column-gap: 0.25rem;
+  }
+  .site-header .brand {
+    padding-right: 0;
+  }
+  .site-header button {
+    padding-inline: 0.5rem;
+  }
+}
+@media (max-width: 21.5rem) {
+  .site-header nav {
+    column-gap: 0;
+    padding-inline: 0.75rem 0.35rem;
+  }
+  .site-header button {
+    padding-inline: 0.4rem;
+  }
+}
 
 footer {
   display: flex;

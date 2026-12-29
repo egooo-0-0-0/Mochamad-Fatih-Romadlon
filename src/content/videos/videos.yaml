@@ -26,9 +26,10 @@
   link: { url: 'https://www.instagram.com/reel/C8cVo1qqifV/', site: Instagram }
 - id: drone-reel
   title: Field footage from above
-  year: '[ISI: year]'
+  year: '2026'
   roles: Drone operator
-  context: '[ISI: which locations appear in the drone reel, 30 to 60 seconds]'
+  context: Rice fields, beaches and the sea in West Papua, filmed during Ekspedisi Patriot ITS.
+  youtubeId: XCkqXzwI58c
 - id: podcast-genbi
   title: 'Suara Pembangunan podcast: winning the GenBI scholarship'
   year: '2023'

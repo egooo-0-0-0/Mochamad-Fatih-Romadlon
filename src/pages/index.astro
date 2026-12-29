@@ -3,10 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FieldMap from '../components/FieldMap.astro';
 import Cover from '../components/Cover.astro';
-import Marquee from '../components/Marquee.astro';
 import Video from '../components/Video.astro';
 import { videoReady } from '../lib/ready';
-import { alsoSkills, coreSkills, site, supportingSkills, testimonials } from '../site';
+import { coreSkills, site, testimonials } from '../site';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const video = (await getCollection('videos', videoReady)).find((v) => v.data.featured);
@@ -23,10 +22,10 @@ const badge = {
   <section class="hero">
     <div class="wrap hero-text">
       <div>
-        <h1>Research analyst and field coordinator for rural development</h1>
+        <h1>I take projects from the first survey to the final handover</h1>
         <p class="lead">
-          I take programs from the first interview to the final handover, working between communities,
-          government offices and project teams in Indonesia.
+          Development Studies graduate from ITS. I’ve coordinated between communities, government offices and project
+          teams, cleaned 50,000+ records with a team of three, and helped deliver a rice dryer in four months.
         </p>
         <div class="actions">
           <a class="button primary" href="#work">View selected work</a>
@@ -34,9 +33,13 @@ const badge = {
         </div>
       </div>
       <aside class="glass" aria-label="At a glance">
-        <p><strong>Open to roles</strong> in Indonesia, remote and overseas.</p>
-        <p>Two Ministry of Transmigration expeditions, in West Sulawesi and West Papua.</p>
-        <p>Development Studies, ITS.</p>
+        <ul>
+          <li><strong>Open to management trainee and graduate programs</strong>, anywhere in Indonesia</li>
+          <li>GPA 3.52, Development Studies, ITS</li>
+          <li>1st place, PANCO 2024, a national public administration competition</li>
+          <li>English B2 (British Council)</li>
+          <li>Available immediately</li>
+        </ul>
       </aside>
     </div>
     <div class="map-frame"><FieldMap projects={work} /></div>
@@ -58,10 +61,10 @@ const badge = {
                   {project.data.shortTitle}
                 </a>
               </h3>
-              <p>{project.data.hook}</p>
-              {project.data.metrics[0] && !['process-only', 'password-gated'].includes(project.data.ndaMode) && (
+              <p>{project.data.card.text}</p>
+              {!['process-only', 'password-gated'].includes(project.data.ndaMode) && (
                 <p class="meta">
-                  <strong>{project.data.metrics[0].value}</strong> {project.data.metrics[0].label}
+                  <strong>{project.data.card.value}</strong> {project.data.card.label}
                 </p>
               )}
             </div>
@@ -69,6 +72,50 @@ const badge = {
         ))
       }
     </div>
+    <p class="also"><a class="text-link" href="/archive#empower-its">Also: helped a student fundraising team reach 200% of its target.</a></p>
+  </section>
+
+  <section class="wrap block">
+    <h2>A decision I helped shape</h2>
+    <div class="decision">
+      <div>
+        <h3>The problem</h3>
+        <p>
+          Two answers came back on who should run the rice dryer. Some residents wanted the farmer group association.
+          The government side preferred the village enterprise.
+        </p>
+      </div>
+      <div>
+        <h3>My position</h3>
+        <p>
+          I backed the village enterprise, so no single party could control a shared machine. I also proposed one
+          condition: our team would help select the people who would run it.
+        </p>
+      </div>
+      <div>
+        <h3>The result</h3>
+        <p>
+          The village enterprise took over through a formal handover. It later told us residents were queuing for a
+          turn.
+        </p>
+      </div>
+    </div>
+    <p><a class="text-link" href="/work/rice-dryer-south-manokwari">Read the full project</a></p>
+  </section>
+
+  <section class="wrap block">
+    <h2>What I can bring to your team</h2>
+    <dl>
+      {
+        coreSkills.map((skill) => (
+          <div>
+            <dt>{skill.name}</dt>
+            <dd>{skill.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p><a class="text-link" href="/about">More about me</a></p>
   </section>
 
   {
@@ -84,34 +131,6 @@ const badge = {
     )
   }
 
-  <section class="wrap block">
-    <h2>What I bring to a program team</h2>
-    <p class="lead">
-      I studied Development Studies at ITS and learned the job in the field: asking questions, checking the
-      answers, and getting different groups to agree on a next step.
-    </p>
-    <dl>
-      {
-        coreSkills.map((skill) => (
-          <div>
-            <dt>{skill.name}</dt>
-            <dd>{skill.detail}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p>Also part of how I work: {supportingSkills.join(', ').toLowerCase().replace('excel', 'Excel')}.</p>
-    <p><a class="text-link" href="/about">More about me</a></p>
-  </section>
-
-  <section class="also">
-    <div class="wrap">
-      <h2>Things I can also do</h2>
-      <p>Not my main expertise. I use these when a project needs them, and I’m still learning.</p>
-      <Marquee items={alsoSkills} />
-    </div>
-  </section>
-
   <section class="wrap block contact" id="contact">
     {
       testimonials.map((t) => (
@@ -121,7 +140,7 @@ const badge = {
         </figure>
       ))
     }
-    <h2>Looking for someone who can run the fieldwork and write the report?</h2>
+    <h2>Looking for a trainee who sees things through?</h2>
     <p class="email">{site.email}</p>
     <div class="actions">
       <a class="button primary" href={`mailto:${site.email}`}>Send an email</a>
@@ -176,10 +195,12 @@ const badge = {
     padding: 1.35rem 1.5rem;
     border-radius: 1rem;
   }
-  aside p {
+  aside ul {
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  aside p + p {
+  aside li + li {
     margin-top: 0.75rem;
   }
   aside strong {
@@ -276,12 +297,16 @@ const badge = {
     min-height: 2.75rem;
   }
   .also {
-    margin-top: clamp(4rem, 9vw, 7rem);
-    padding-block: 3rem 2rem;
-    border-block: 1px solid var(--line);
+    margin: 2.5rem 0 0;
   }
-  .also p {
-    margin-bottom: 0;
+  .decision {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 3rem;
+    margin: 2.25rem 0 1.25rem;
+  }
+  .decision p {
+    margin: 0.25rem 0 0;
   }
   .contact h2 {
     max-width: 24ch;
@@ -304,6 +329,7 @@ const badge = {
     .project.lead,
     .projects,
     .video-row,
+    .decision,
     dl {
       grid-template-columns: minmax(0, 1fr);
     }

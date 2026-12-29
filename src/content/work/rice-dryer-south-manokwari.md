@@ -2,6 +2,10 @@
 title: Building a village rice dryer in South Manokwari that dries 1.4 tonnes in 12 hours
 shortTitle: Rice dryer, South Manokwari
 hook: An earlier aid program left a 10-ton dryer abandoned. The next machine had to end up with someone who would run it.
+card:
+  text: An earlier aid program left a 10-ton dryer abandoned. Ours needed a site, a fuel supply and an owner before we left.
+  value: 4 months
+  label: from first survey to handover, with 100% of the target output reached
 client: Ministry of Transmigration × ITS (Ekspedisi Patriot 2026)
 role: Research Analyst, Field Coordinator and Government Liaison
 team: 5 members and a team leader, working with a solar team, village governments and BUMDes Margorukun

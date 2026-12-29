@@ -2,6 +2,10 @@
 title: Validating beneficiary data for the Surabaya City Government across 50,000+ records
 shortTitle: Beneficiary data, Surabaya
 hook: Aid programs depend on their lists. This one had more than 50,000 rows to clean, in a two-month internship.
+card:
+  text: Duplicate entries meant the same people could be helped twice. I set the workflow, divided the tasks and stepped in when someone fell behind.
+  value: 50,000+
+  label: records cleaned by the team of 3 I coordinated
 client: Economic and Natural Resources Division, Surabaya City Government
 role: Data Analyst Intern and coordinator of the data team
 team: 3 people on the data, plus 10+ from across divisions for the program video

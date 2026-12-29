@@ -9,8 +9,10 @@ const work = defineCollection({
       title: z.string(),
       /** Short name for cards, map labels and the next-project link. */
       shortTitle: z.string(),
-      /** The stakes, without giving away how it was solved. Shown on the home page. */
+      /** The stakes, without giving away how it was solved. Opens the project page. */
       hook: z.string(),
+      /** The home page card: one or two sentences, then a figure and what it counts. */
+      card: z.object({ text: z.string(), value: z.string(), label: z.string() }),
       client: z.string(),
       role: z.string(),
       team: z.string(),

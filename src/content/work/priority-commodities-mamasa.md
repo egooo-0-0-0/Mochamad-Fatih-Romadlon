@@ -2,6 +2,10 @@
 title: Finding priority commodities in Mamasa and letting the community decide
 shortTitle: Priority commodities, Mamasa
 hook: Coffee, cocoa, patchouli or food crops? An area across 7 subdistricts needed to know where to focus, and an outside team should not pick alone.
+card:
+  text: Four commodity groups and no agreed focus. We mapped the market, then let the community vote. Coffee came first.
+  value: '3'
+  label: value chains mapped, and a coffee business plan drafted
 client: Ministry of Transmigration × ITS (Ekspedisi Patriot 2025)
 role: Research Analyst and Field Coordinator
 team: 4 members from geomatics, statistics, information systems and development studies, plus a team leader
